@@ -8,6 +8,9 @@ using UnityEngine.UI;
 public class DeckBuilderUI : MonoBehaviour
 {
     [SerializeField] private FishCardUI cardPrefab;
+    [Tooltip("ช่อง Deck แบบวงกลม (ว่าง = ใช้ cardPrefab) — ขนาดโตตาม layer ผ่าน LayoutElement")]
+    [SerializeField] private FishCardUI slotPrefab;
+    [SerializeField] private Vector2 slotSizeRange = new Vector2(104f, 196f);
     [SerializeField] private Transform deckContainer;
     [SerializeField] private Transform collectionContainer;
 
@@ -29,6 +32,10 @@ public class DeckBuilderUI : MonoBehaviour
     [SerializeField] private RectTransform toolbarParent;
     [SerializeField] private float toolbarHeight = 64f;
     [SerializeField] private float layerButtonWidth = 220f;
+    [Header("หน้าตาแท็บ/ปุ่มเล็ก (ว่าง = แบบเดิม)")]
+    [SerializeField] private TMP_FontAsset labelFont;
+    [SerializeField] private Color labelColor = new Color32(0x38, 0x21, 0x00, 0xFF);
+    [SerializeField] private Sprite tabSprite;
     [SerializeField] private Color chipOnColor = new Color(0.22f, 0.56f, 0.95f);
     [SerializeField] private Color chipOffColor = new Color32(0xD6, 0xD6, 0xD6, 0xFF);
 
@@ -61,6 +68,7 @@ public class DeckBuilderUI : MonoBehaviour
     private void Awake()
     {
         font = infoText != null ? infoText.font : null;
+        if (labelFont != null) font = labelFont;
 
         toggleButton.onClick.AddListener(OnPutDetailFish);
         if (detailCloseButton != null) detailCloseButton.onClick.AddListener(CloseDetail);
@@ -121,7 +129,8 @@ public class DeckBuilderUI : MonoBehaviour
             string id = layer - 1 < profile.deckFishIds.Count ? profile.deckFishIds[layer - 1] : "";
             FishData f = db.Get(id);
 
-            FishCardUI card = Instantiate(cardPrefab, deckContainer);
+            FishCardUI card = Instantiate(slotPrefab != null ? slotPrefab : cardPrefab, deckContainer);
+            ApplySlotSize(card, layer);
             if (f != null)
             {
                 card.Setup(f, true, false, false, null, layer);
@@ -138,6 +147,20 @@ public class DeckBuilderUI : MonoBehaviour
 
         if (deckCountText != null) deckCountText.text = $"Deck {filled}/{GameSession.MaxDeck}   (layer 1 > 7)";
         UpdateSelectionVisuals();
+    }
+
+    /// ช่อง Deck แบบวงกลม: layer 1 เล็กสุด → layer 7 ใหญ่สุด (ให้ VerticalLayoutGroup จัดเรียงให้)
+    private void ApplySlotSize(FishCardUI card, int layer)
+    {
+        if (slotPrefab == null) return;
+
+        float t = GameSession.MaxDeck <= 1 ? 0f : (layer - 1) / (float)(GameSession.MaxDeck - 1);
+        float size = Mathf.Lerp(slotSizeRange.x, slotSizeRange.y, t);
+
+        LayoutElement le = card.GetComponent<LayoutElement>();
+        if (le == null) le = card.gameObject.AddComponent<LayoutElement>();
+        le.preferredWidth = size;
+        le.preferredHeight = size;
     }
 
     private void RefreshCollection()
@@ -191,14 +214,14 @@ public class DeckBuilderUI : MonoBehaviour
         {
             bool on = layerFilter.Contains(chip.layer);
             chip.bg.color = on ? chipOnColor : chipOffColor;
-            chip.label.color = on ? Color.white : new Color(0.15f, 0.15f, 0.2f);
+            chip.label.color = on ? Color.white : labelColor;
         }
 
         foreach (var chip in rarityChips)
         {
             bool on = rarityFilter.Contains(chip.rarity);
             chip.bg.color = on ? FishCardUI.RarityColor(chip.rarity) : chipOffColor;
-            chip.label.color = on ? Color.white : new Color(0.15f, 0.15f, 0.2f);
+            chip.label.color = on ? Color.white : labelColor;
         }
     }
 
@@ -292,17 +315,17 @@ public class DeckBuilderUI : MonoBehaviour
 
         if (!profile.IsUnlocked(fish.id))
         {
-            ShowToast($"ยังไม่ได้ปลดล็อก {fish.displayName}");
+            ShowToast($"{fish.displayName} is locked");
             return;
         }
         if (fish.layer != slotLayer)
         {
-            ShowToast($"{fish.displayName} ใส่ได้เฉพาะ Layer {fish.layer}");
+            ShowToast($"{fish.displayName} fits Layer {fish.layer} only");
             return;
         }
         if (profile.deckFishIds.Contains(fish.id))
         {
-            ShowToast($"{fish.displayName} อยู่ใน Deck แล้ว");
+            ShowToast($"{fish.displayName} is already in the Deck");
             return;
         }
 
@@ -315,7 +338,7 @@ public class DeckBuilderUI : MonoBehaviour
 
         selected = null;
         RefreshAll();
-        ShowToast($"ใส่ {fish.displayName} ใน Layer {slotLayer} แล้ว");
+        ShowToast($"{fish.displayName} added to Layer {slotLayer}");
     }
 
     // ---------------------------------------------------------------- detail popup (แตะชื่อปลา)
@@ -356,9 +379,9 @@ public class DeckBuilderUI : MonoBehaviour
 
         if (f == null)
         {
-            infoText.text = "แตะชื่อปลาเพื่อดูความสามารถ";
+            infoText.text = "Tap a fish to see its ability";
             toggleButton.interactable = false;
-            toggleButtonLabel.text = "ใส่ใน Deck";
+            toggleButtonLabel.text = "Add to Deck";
             return;
         }
 
@@ -367,9 +390,9 @@ public class DeckBuilderUI : MonoBehaviour
 
         string ability = f.ability != null
             ? $"<b>{f.ability.abilityName}</b>\n{f.ability.description}"
-            : "ไม่มีความสามารถพิเศษ";
+            : "No special ability";
 
-        string title = unlocked ? f.displayName : "ปลาที่ยังไม่ปลดล็อก";
+        string title = unlocked ? f.displayName : "Locked fish";
         string body = unlocked ? ability : ProgressService.UnlockInfo(f);
         infoText.text = $"<size=120%><b>{title}</b></size>\n{f.rarity}  ·  Layer {f.layer}\n\n{body}";
 
@@ -381,16 +404,16 @@ public class DeckBuilderUI : MonoBehaviour
         toggleButton.interactable = unlocked && !inDeck;
         if (inDeck)
         {
-            toggleButtonLabel.text = $"อยู่ใน Deck แล้ว (Layer {f.layer})";
+            toggleButtonLabel.text = $"In Deck (Layer {f.layer})";
         }
         else if (!unlocked)
         {
-            toggleButtonLabel.text = "ยังไม่ปลดล็อก";
+            toggleButtonLabel.text = "Locked";
         }
         else
         {
-            string replaced = current != null ? $" แทน {current.displayName}" : "";
-            toggleButtonLabel.text = $"ใส่ Layer {f.layer}{replaced}";
+            string replaced = current != null ? $" replaces {current.displayName}" : "";
+            toggleButtonLabel.text = $"Put in Layer {f.layer}{replaced}";
         }
     }
 
@@ -431,7 +454,7 @@ public class DeckBuilderUI : MonoBehaviour
         if (Time.unscaledTime > resetConfirmUntil)
         {
             resetConfirmUntil = Time.unscaledTime + ResetConfirmWindow;
-            resetLabel.text = "แน่ใจ? แตะอีกครั้ง";
+            resetLabel.text = "Sure? Tap again";
             return;
         }
 
@@ -440,7 +463,7 @@ public class DeckBuilderUI : MonoBehaviour
         SaveSystem.ClearDeck();
         selected = null;
         RefreshAll();
-        ShowToast("ล้าง Deck แล้ว — ใส่ปลาให้ครบ 7 layer ก่อนเล่น");
+        ShowToast("Deck cleared — fill all 7 layers before playing");
     }
 
     // ---------------------------------------------------------------- toast
@@ -535,11 +558,12 @@ public class DeckBuilderUI : MonoBehaviour
             if (font != null) t.font = font;
             t.fontSize = toolbarHeight * 0.42f;
             t.alignment = TextAlignmentOptions.MidlineLeft;
+            t.color = labelColor;
         }
         if (searchInput.placeholder is TMP_Text ph)
         {
-            ph.text = "ค้นหาชื่อปลา...";
-            ph.color = new Color(0f, 0f, 0f, 0.4f);
+            ph.text = "Search fish...";
+            ph.color = new Color(labelColor.r, labelColor.g, labelColor.b, 0.5f);
         }
         if (searchInput.textViewport != null)
         {
@@ -563,7 +587,7 @@ public class DeckBuilderUI : MonoBehaviour
         GameObject arrow = NewUI("Arrow", layerButton.transform);
         Image arrowImg = arrow.AddComponent<Image>();
         arrowImg.sprite = TriangleSprite();
-        arrowImg.color = new Color(0.15f, 0.15f, 0.2f);
+        arrowImg.color = labelColor;
         arrowImg.raycastTarget = false;
         RectTransform art = (RectTransform)arrow.transform;
         art.anchorMin = art.anchorMax = new Vector2(1f, 0.5f);
@@ -680,9 +704,9 @@ public class DeckBuilderUI : MonoBehaviour
         ah.childForceExpandWidth = true;
         actions.AddComponent<LayoutElement>().preferredHeight = 56f;
 
-        NewButton(actions.transform, "Clear", "ล้างตัวกรอง", out TMP_Text clearLabel).onClick.AddListener(ClearLayers);
+        NewButton(actions.transform, "Clear", "Clear filters", out TMP_Text clearLabel).onClick.AddListener(ClearLayers);
         clearLabel.fontSize = 22f;
-        Button done = NewButton(actions.transform, "Done", "เสร็จ", out TMP_Text doneLabel);
+        Button done = NewButton(actions.transform, "Done", "Done", out TMP_Text doneLabel);
         done.image.color = chipOnColor;
         doneLabel.color = Color.white;
         doneLabel.fontSize = 22f;
@@ -744,7 +768,7 @@ public class DeckBuilderUI : MonoBehaviour
         if (font != null) t.font = font;
         t.text = text;
         t.fontSize = size;
-        t.color = new Color(0.15f, 0.15f, 0.2f);
+        t.color = labelColor;
         t.alignment = TextAlignmentOptions.Center;
         t.raycastTarget = false;
         return t;
@@ -767,6 +791,13 @@ public class DeckBuilderUI : MonoBehaviour
     private void StyleBackground(Image img, Color color)
     {
         if (img == null) return;
+        if (tabSprite != null)
+        {
+            img.sprite = tabSprite;
+            img.type = Image.Type.Sliced;
+            img.color = color;
+            return;
+        }
         Image reference = toggleButton != null ? toggleButton.image : null;
         if (reference != null && reference.sprite != null)
         {

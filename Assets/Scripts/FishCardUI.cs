@@ -24,6 +24,13 @@ public class FishCardUI : MonoBehaviour,
     [SerializeField] private Image frame;
     [SerializeField] private TMP_Text rarityText;
 
+    [Header("รูปการ์ดตามความแรร์ (ว่างได้ = ย้อมสีล้วนแบบเดิม)")]
+    [Tooltip("ลำดับ: Common, Rare, Epic, Legendary")]
+    [SerializeField] private Sprite[] raritySprites;
+    [SerializeField] private Sprite lockedSprite;
+
+    private bool HasSpriteSet => frame != null && raritySprites != null && raritySprites.Length >= 4 && lockedSprite != null;
+
     public FishData Fish { get; private set; }
     public int SlotLayer { get; private set; }          // > 0 = เป็นช่อง Deck ของ layer นี้
 
@@ -67,18 +74,28 @@ public class FishCardUI : MonoBehaviour,
 
         icon.sprite = fish.sprite;
         icon.preserveAspect = true;
-        icon.color = unlocked ? Color.white : new Color(0f, 0f, 0f, 0.85f);
+        // ใช้รูปการ์ดล็อก (มีกุญแจในรูป) → ซ่อนเงาปลาและเครื่องหมาย ?
+        bool art = HasSpriteSet;
+        icon.color = unlocked ? Color.white : (art ? new Color(0f, 0f, 0f, 0f) : new Color(0f, 0f, 0f, 0.85f));
 
-        nameText.text = unlocked ? fish.displayName : "???";
+        nameText.text = unlocked ? (inDeck ? "In deck" : fish.displayName) : "???";
 
-        lockedOverlay.SetActive(!unlocked);
-        inDeckBadge.SetActive(inDeck);
+        lockedOverlay.SetActive(!unlocked && !art);
+        if (inDeckBadge != null) inDeckBadge.SetActive(inDeck);
         SetSelected(selected);
 
-        orderText.gameObject.SetActive(order > 0);
-        if (order > 0) orderText.text = order.ToString();
+        if (orderText != null)
+        {
+            orderText.gameObject.SetActive(order > 0);
+            if (order > 0) orderText.text = order.ToString();
+        }
 
-        if (frame != null)
+        if (art)
+        {
+            frame.sprite = unlocked ? raritySprites[Mathf.Clamp((int)fish.rarity, 0, raritySprites.Length - 1)] : lockedSprite;
+            frame.color = Color.white;
+        }
+        else if (frame != null)
         {
             frame.color = unlocked ? RarityColor(fish.rarity) : new Color32(0x6A, 0x6A, 0x6A, 0xFF);
         }
@@ -127,13 +144,16 @@ public class FishCardUI : MonoBehaviour,
 
         icon.sprite = null;
         icon.color = new Color(1f, 1f, 1f, 0f);
-        nameText.text = "ว่าง";
+        nameText.text = "Empty";
         lockedOverlay.SetActive(false);
-        inDeckBadge.SetActive(false);
+        if (inDeckBadge != null) inDeckBadge.SetActive(false);
         SetSelected(false);
 
-        orderText.gameObject.SetActive(true);
-        orderText.text = layer.ToString();
+        if (orderText != null)
+        {
+            orderText.gameObject.SetActive(true);
+            orderText.text = layer.ToString();
+        }
 
         if (frame != null) frame.color = new Color32(0xE4, 0xE4, 0xE4, 0xFF);
         if (rarityText != null) rarityText.gameObject.SetActive(false);

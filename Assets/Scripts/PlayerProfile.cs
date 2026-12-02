@@ -17,6 +17,18 @@ public class PlayerProfile
     public int gachaPulls;
     public int pityCounter;
 
+    // โฆษณารับเหรียญรายวัน (เก็บวันที่รับล่าสุดเป็น yyyy-MM-dd) — เซฟเก่าที่ไม่มีฟิลด์นี้จะเป็น "" = รับได้
+    public string lastAdRewardDate = "";
+
+    public bool CanClaimDailyAd => lastAdRewardDate != TodayKey();
+
+    public void MarkDailyAdClaimed()
+    {
+        lastAdRewardDate = TodayKey();
+    }
+
+    private static string TodayKey() => DateTime.Now.ToString("yyyy-MM-dd");
+
     public List<string> unlockedFishIds = new List<string>();
     public List<string> deckFishIds = new List<string>();
 

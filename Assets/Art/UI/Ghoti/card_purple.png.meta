@@ -1,0 +1,1822 @@
+fileFormatVersion: 2
+guid: 62ed577eddeb89049997b2accbc42c5f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2462559464523177097
+    second: card_purple_0
+  - first:
+      213: -7005505918614697251
+    second: card_purple_1
+  - first:
+      213: -6366315396637464104
+    second: card_purple_2
+  - first:
+      213: 226302438403745955
+    second: card_purple_3
+  - first:
+      213: -5622070510431358124
+    second: card_purple_4
+  - first:
+      213: -3662529818590394407
+    second: card_purple_5
+  - first:
+      213: -8734204595774029068
+    second: card_purple_6
+  - first:
+      213: -208292539733598235
+    second: card_purple_7
+  - first:
+      213: 8351736066364895287
+    second: card_purple_8
+  - first:
+      213: 7970697123578457400
+    second: card_purple_9
+  - first:
+      213: -2621174782592465258
+    second: card_purple_10
+  - first:
+      213: -5456615272575051570
+    second: card_purple_11
+  - first:
+      213: -6173714310962370181
+    second: card_purple_12
+  - first:
+      213: 4169041771632564410
+    second: card_purple_13
+  - first:
+      213: 8411084749917099720
+    second: card_purple_14
+  - first:
+      213: -1190827575026234378
+    second: card_purple_15
+  - first:
+      213: -8103413022850733542
+    second: card_purple_16
+  - first:
+      213: 5942009150072083462
+    second: card_purple_17
+  - first:
+      213: -3752300476725831547
+    second: card_purple_18
+  - first:
+      213: -445925336492850281
+    second: card_purple_19
+  - first:
+      213: -3146803746346530602
+    second: card_purple_20
+  - first:
+      213: -2509949775428265544
+    second: card_purple_21
+  - first:
+      213: 3062498154513905105
+    second: card_purple_22
+  - first:
+      213: -6114984344888022158
+    second: card_purple_23
+  - first:
+      213: -2939486551129106131
+    second: card_purple_24
+  - first:
+      213: -8852664947208335945
+    second: card_purple_25
+  - first:
+      213: 3115363458999431316
+    second: card_purple_26
+  - first:
+      213: 1312705064113389963
+    second: card_purple_27
+  - first:
+      213: -2769439382741637127
+    second: card_purple_28
+  - first:
+      213: -1414799638494827319
+    second: card_purple_29
+  - first:
+      213: -6518488990862997119
+    second: card_purple_30
+  - first:
+      213: -5003879881877530704
+    second: card_purple_31
+  - first:
+      213: -8712570159914704954
+    second: card_purple_32
+  - first:
+      213: -7490678769148843225
+    second: card_purple_33
+  - first:
+      213: 5727858674994364092
+    second: card_purple_34
+  - first:
+      213: -5394907207374836636
+    second: card_purple_35
+  - first:
+      213: -6311844118875999048
+    second: card_purple_36
+  - first:
+      213: -26499615693790410
+    second: card_purple_37
+  - first:
+      213: -2889706661292669156
+    second: card_purple_38
+  - first:
+      213: 5249047864691885497
+    second: card_purple_39
+  - first:
+      213: 6001922468451277426
+    second: card_purple_40
+  - first:
+      213: 682928803829752778
+    second: card_purple_41
+  - first:
+      213: -5124539022538112699
+    second: card_purple_42
+  - first:
+      213: 6697787376631585398
+    second: card_purple_43
+  - first:
+      213: -566869314735251703
+    second: card_purple_44
+  - first:
+      213: 5838029690744665094
+    second: card_purple_45
+  - first:
+      213: -3975027207605142432
+    second: card_purple_46
+  - first:
+      213: -2341357904671623344
+    second: card_purple_47
+  - first:
+      213: -8232066665862885062
+    second: card_purple_48
+  - first:
+      213: -3154999988863134261
+    second: card_purple_49
+  - first:
+      213: -8978577820702494713
+    second: card_purple_50
+  - first:
+      213: 6790813998490244436
+    second: card_purple_51
+  - first:
+      213: 1880592031149606818
+    second: card_purple_52
+  - first:
+      213: 6027597621597466473
+    second: card_purple_53
+  - first:
+      213: -502797409034754604
+    second: card_purple_54
+  - first:
+      213: -8159290440934548892
+    second: card_purple_55
+  - first:
+      213: 3856935265994949722
+    second: card_purple_56
+  - first:
+      213: -1907196833898095780
+    second: card_purple_57
+  - first:
+      213: 3395038371143027435
+    second: card_purple_58
+  - first:
+      213: -7059456442900717585
+    second: card_purple_59
+  - first:
+      213: -2689701427570172392
+    second: card_purple_60
+  - first:
+      213: 409287087865955992
+    second: card_purple_61
+  - first:
+      213: -5979318165581847424
+    second: card_purple_62
+  - first:
+      213: 2191143928859467611
+    second: card_purple_63
+  - first:
+      213: -5138937439551271648
+    second: card_purple_64
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: card_purple_0
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 178
+        width: 187
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98c1e2929c4cc2220800000000000000
+      internalID: 2462559464523177097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_purple_1
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 170
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dda0319db7177ce90800000000000000
+      internalID: -7005505918614697251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_purple_2
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 170
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d9e25f70ed46a7a0800000000000000
+      internalID: -6366315396637464104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_purple_3
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 170
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a82cd46edcf32300800000000000000
+      internalID: 226302438403745955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_purple_4
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 170
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4533a8368a46af1b0800000000000000
+      internalID: -5622070510431358124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_purple_5
+      rect:
+        serializedVersion: 2
+        x: 91
+        y: 170
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d7c4afe8841c2dc0800000000000000
+      internalID: -3662529818590394407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_purple_6
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 170
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f20e49223fd9c680800000000000000
+      internalID: -8734204595774029068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_purple_7
+      rect:
+        serializedVersion: 2
+        x: 133
+        y: 170
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ef90d7e90ffb1df0800000000000000
+      internalID: -208292539733598235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_purple_8
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 170
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7307f75f3b357e370800000000000000
+      internalID: 8351736066364895287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_purple_9
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 170
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83d2f17adca9d9e60800000000000000
+      internalID: 7970697123578457400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_purple_10
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 159
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6964d5d3c67bf9bd0800000000000000
+      internalID: -2621174782592465258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_purple_11
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 159
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec8513ae1553644b0800000000000000
+      internalID: -5456615272575051570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_purple_12
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 159
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b79a75e3b8f825aa0800000000000000
+      internalID: -6173714310962370181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_purple_13
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 159
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab89ceb17696bd930800000000000000
+      internalID: 4169041771632564410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_purple_14
+      rect:
+        serializedVersion: 2
+        x: 101
+        y: 159
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c69386240d2ab470800000000000000
+      internalID: 8411084749917099720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_purple_15
+      rect:
+        serializedVersion: 2
+        x: 122
+        y: 159
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fb42d931a4597fe0800000000000000
+      internalID: -1190827575026234378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_purple_16
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 159
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1a25b81ac4ea8f80800000000000000
+      internalID: -8103413022850733542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_purple_17
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 159
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 604da2207d1467250800000000000000
+      internalID: 5942009150072083462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_purple_18
+      rect:
+        serializedVersion: 2
+        x: 185
+        y: 159
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5885a32d8962debc0800000000000000
+      internalID: -3752300476725831547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_purple_19
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 148
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7934ff1e441cfc9f0800000000000000
+      internalID: -445925336492850281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_purple_20
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 148
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d885294aae4454d0800000000000000
+      internalID: -3146803746346530602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_purple_21
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 148
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b9d68f3afdda2dd0800000000000000
+      internalID: -2509949775428265544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_purple_22
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 148
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d5371188dd208a20800000000000000
+      internalID: 3062498154513905105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_purple_23
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 148
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27befdb0326332ba0800000000000000
+      internalID: -6114984344888022158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_purple_24
+      rect:
+        serializedVersion: 2
+        x: 111
+        y: 148
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2959e94e88d437d0800000000000000
+      internalID: -2939486551129106131
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_purple_25
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 148
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7bd481a4224052580800000000000000
+      internalID: -8852664947208335945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_purple_26
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 148
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 490b4ef5f8efb3b20800000000000000
+      internalID: 3115363458999431316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_purple_27
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 148
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b81c5510d4aa73210800000000000000
+      internalID: 1312705064113389963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_purple_28
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 137
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f725b4fd89f099d0800000000000000
+      internalID: -2769439382741637127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_purple_29
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 137
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cc2a27893f9d5ce0800000000000000
+      internalID: -1414799638494827319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_purple_30
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 137
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 189015b9ccca985a0800000000000000
+      internalID: -6518488990862997119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_purple_31
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 137
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b757f552c5ae8ab0800000000000000
+      internalID: -5003879881877530704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_purple_32
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 137
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6cf9d99c99bb61780800000000000000
+      internalID: -8712570159914704954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_purple_33
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 137
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72ba256c853cb0890800000000000000
+      internalID: -7490678769148843225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_purple_34
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 137
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbebdae0e117d7f40800000000000000
+      internalID: 5727858674994364092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_purple_35
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 137
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46c6a347a707125b0800000000000000
+      internalID: -5394907207374836636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_purple_36
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 137
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b4f1c82733d768a0800000000000000
+      internalID: -6311844118875999048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_purple_37
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 126
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63323eb6dbad1aff0800000000000000
+      internalID: -26499615693790410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_purple_38
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 116
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1702941a13b5e7d0800000000000000
+      internalID: -2889706661292669156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_purple_39
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 126
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b58bf7e83d58d840800000000000000
+      internalID: 5249047864691885497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_purple_40
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 116
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27a597d7fac1b4350800000000000000
+      internalID: 6001922468451277426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_purple_41
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 126
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac3a727f0204a7900800000000000000
+      internalID: 682928803829752778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_purple_42
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 116
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5410df3f8eaf1e8b0800000000000000
+      internalID: -5124539022538112699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_purple_43
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 126
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67a9835f12253fc50800000000000000
+      internalID: 6697787376631585398
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_purple_44
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 116
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90fd2259c531228f0800000000000000
+      internalID: -566869314735251703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_purple_45
+      rect:
+        serializedVersion: 2
+        x: 89
+        y: 126
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 604f4019219d40150800000000000000
+      internalID: 5838029690744665094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_purple_46
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 116
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06cbe26b0ddd5d8c0800000000000000
+      internalID: -3975027207605142432
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_purple_47
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 126
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 057bef70463d18fd0800000000000000
+      internalID: -2341357904671623344
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_purple_48
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 116
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3198e59bf2d1cd80800000000000000
+      internalID: -8232066665862885062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_purple_49
+      rect:
+        serializedVersion: 2
+        x: 131
+        y: 126
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc5937dd9303734d0800000000000000
+      internalID: -3154999988863134261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_purple_50
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 116
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 700b3d8ea0fa56380800000000000000
+      internalID: -8978577820702494713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_purple_51
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 126
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 455d2c33a51dd3e50800000000000000
+      internalID: 6790813998490244436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_purple_52
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 116
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a74a101d74391a10800000000000000
+      internalID: 1880592031149606818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_purple_53
+      rect:
+        serializedVersion: 2
+        x: 173
+        y: 126
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96f6e4ce91456a350800000000000000
+      internalID: 6027597621597466473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_purple_54
+      rect:
+        serializedVersion: 2
+        x: 183
+        y: 116
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d52f70ab64b509f0800000000000000
+      internalID: -502797409034754604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_purple_55
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 194
+        height: 107
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46a1bd0e29064ce80800000000000000
+      internalID: -8159290440934548892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_purple_56
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 105
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a544e438036968530800000000000000
+      internalID: 3856935265994949722
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_purple_57
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 105
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5b11c695964885e0800000000000000
+      internalID: -1907196833898095780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_purple_58
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 105
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bea0dce29699d1f20800000000000000
+      internalID: 3395038371143027435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_purple_59
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 105
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fef5f8d84c5c70e90800000000000000
+      internalID: -7059456442900717585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_purple_60
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 105
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81e91d16dc24caad0800000000000000
+      internalID: -2689701427570172392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_purple_61
+      rect:
+        serializedVersion: 2
+        x: 109
+        y: 105
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 896876b10741ea500800000000000000
+      internalID: 409287087865955992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_purple_62
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 105
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0842475eec1350da0800000000000000
+      internalID: -5979318165581847424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_purple_63
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 105
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5f1c6b4bc1886e10800000000000000
+      internalID: 2191143928859467611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_purple_64
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 105
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02d479040a3dea8b0800000000000000
+      internalID: -5138937439551271648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      card_purple_0: 2462559464523177097
+      card_purple_1: -7005505918614697251
+      card_purple_10: -2621174782592465258
+      card_purple_11: -5456615272575051570
+      card_purple_12: -6173714310962370181
+      card_purple_13: 4169041771632564410
+      card_purple_14: 8411084749917099720
+      card_purple_15: -1190827575026234378
+      card_purple_16: -8103413022850733542
+      card_purple_17: 5942009150072083462
+      card_purple_18: -3752300476725831547
+      card_purple_19: -445925336492850281
+      card_purple_2: -6366315396637464104
+      card_purple_20: -3146803746346530602
+      card_purple_21: -2509949775428265544
+      card_purple_22: 3062498154513905105
+      card_purple_23: -6114984344888022158
+      card_purple_24: -2939486551129106131
+      card_purple_25: -8852664947208335945
+      card_purple_26: 3115363458999431316
+      card_purple_27: 1312705064113389963
+      card_purple_28: -2769439382741637127
+      card_purple_29: -1414799638494827319
+      card_purple_3: 226302438403745955
+      card_purple_30: -6518488990862997119
+      card_purple_31: -5003879881877530704
+      card_purple_32: -8712570159914704954
+      card_purple_33: -7490678769148843225
+      card_purple_34: 5727858674994364092
+      card_purple_35: -5394907207374836636
+      card_purple_36: -6311844118875999048
+      card_purple_37: -26499615693790410
+      card_purple_38: -2889706661292669156
+      card_purple_39: 5249047864691885497
+      card_purple_4: -5622070510431358124
+      card_purple_40: 6001922468451277426
+      card_purple_41: 682928803829752778
+      card_purple_42: -5124539022538112699
+      card_purple_43: 6697787376631585398
+      card_purple_44: -566869314735251703
+      card_purple_45: 5838029690744665094
+      card_purple_46: -3975027207605142432
+      card_purple_47: -2341357904671623344
+      card_purple_48: -8232066665862885062
+      card_purple_49: -3154999988863134261
+      card_purple_5: -3662529818590394407
+      card_purple_50: -8978577820702494713
+      card_purple_51: 6790813998490244436
+      card_purple_52: 1880592031149606818
+      card_purple_53: 6027597621597466473
+      card_purple_54: -502797409034754604
+      card_purple_55: -8159290440934548892
+      card_purple_56: 3856935265994949722
+      card_purple_57: -1907196833898095780
+      card_purple_58: 3395038371143027435
+      card_purple_59: -7059456442900717585
+      card_purple_6: -8734204595774029068
+      card_purple_60: -2689701427570172392
+      card_purple_61: 409287087865955992
+      card_purple_62: -5979318165581847424
+      card_purple_63: 2191143928859467611
+      card_purple_64: -5138937439551271648
+      card_purple_7: -208292539733598235
+      card_purple_8: 8351736066364895287
+      card_purple_9: 7970697123578457400
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

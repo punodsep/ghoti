@@ -1,10 +1,12 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 /// เมนูหลัก: หน้าแรก (START) → หน้าใน (Deck / Gacha / Leaderboard / Shop) + แถบล่างพร้อมปุ่ม GO
-/// ฉากสร้างได้จาก Tools/Ghoti/Build Menu UI
+/// UI สร้างจาก Tools/Ghoti/Build Menu UI
+/// ปุ่ม Back (Escape / ปุ่ม Back ของ Android / Gamepad B) ใช้ New Input System ผ่าน InputAction
 public class MenuController : MonoBehaviour
 {
     [Header("Screens")]
@@ -25,6 +27,7 @@ public class MenuController : MonoBehaviour
     [SerializeField] private Button navGo;
     [SerializeField] private Button navLeaderboard;
     [SerializeField] private Button navShop;
+    [Tooltip("ใช้เมื่อปุ่ม nav ไม่มี NavButtonView (สลับรูป) — ย้อมสีแทน")]
     [SerializeField] private Color navNormalColor = new Color32(0xD6, 0xD6, 0xD6, 0xFF);
     [SerializeField] private Color navActiveColor = new Color32(0xFF, 0x9A, 0x9A, 0xFF);
 
@@ -34,12 +37,17 @@ public class MenuController : MonoBehaviour
     [SerializeField] private Button[] settingsButtons;
     [SerializeField] private Button[] popupCloseButtons;
 
-    [Header("Header")]
-    [SerializeField] private TMP_Text coinsText;
+    [Header("Header (แต่ละหน้ามีแถบเหรียญของตัวเอง)")]
+    [SerializeField] private TMP_Text[] coinsTexts;
+    [Tooltip("ปุ่ม + ข้างแถบเหรียญ → ไปหน้า Shop")]
+    [SerializeField] private Button[] coinPlusButtons;
     [SerializeField] private TMP_Text bestScoreText;
 
     /// กลับจากเกมแล้วข้ามหน้าแรก ไปหน้า Deck เลย
     private static bool returningFromGame;
+
+    private GameObject currentScreen;
+    private InputAction backAction;
 
     private void Start()
     {
@@ -60,6 +68,10 @@ public class MenuController : MonoBehaviour
         {
             foreach (Button b in popupCloseButtons) Hook(b, CloseAllPopups);
         }
+        if (coinPlusButtons != null)
+        {
+            foreach (Button b in coinPlusButtons) Hook(b, () => Show(shopScreen));
+        }
 
         SaveSystem.Changed += RefreshHeader;
         RefreshHeader();
@@ -67,10 +79,41 @@ public class MenuController : MonoBehaviour
         Show(returningFromGame ? deckScreen : titleScreen);
     }
 
+    private void OnEnable()
+    {
+        backAction = new InputAction("Back", InputActionType.Button);
+        backAction.AddBinding("<Keyboard>/escape");
+        backAction.AddBinding("<Gamepad>/buttonEast");
+        backAction.performed += OnBack;
+        backAction.Enable();
+    }
+
+    private void OnDisable()
+    {
+        if (backAction == null) return;
+        backAction.performed -= OnBack;
+        backAction.Disable();
+        backAction.Dispose();
+        backAction = null;
+    }
+
     private void OnDestroy()
     {
         SaveSystem.Changed -= RefreshHeader;
     }
+
+    /// Back: ปิดป๊อปอัปก่อน → ถ้าไม่มีป๊อปอัปและไม่ได้อยู่หน้าแรก กลับไปหน้าแรก
+    private void OnBack(InputAction.CallbackContext ctx)
+    {
+        if (IsOpen(howToPlayPopup) || IsOpen(settingsPopup))
+        {
+            CloseAllPopups();
+            return;
+        }
+        if (currentScreen != null && currentScreen != titleScreen) Show(titleScreen);
+    }
+
+    private static bool IsOpen(GameObject go) => go != null && go.activeSelf;
 
     private static void Hook(Button b, UnityEngine.Events.UnityAction action)
     {
@@ -79,6 +122,8 @@ public class MenuController : MonoBehaviour
 
     private void Show(GameObject screen)
     {
+        currentScreen = screen;
+
         Set(titleScreen, screen);
         Set(deckScreen, screen);
         Set(gachaScreen, screen);
@@ -100,7 +145,17 @@ public class MenuController : MonoBehaviour
 
     private void Highlight(Button b, bool active)
     {
-        if (b != null && b.image != null) b.image.color = active ? navActiveColor : navNormalColor;
+        if (b == null) return;
+
+        NavButtonView view = b.GetComponent<NavButtonView>();
+        if (view != null)
+        {
+            view.SetActive(active);
+        }
+        else if (b.image != null)
+        {
+            b.image.color = active ? navActiveColor : navNormalColor;
+        }
     }
 
     private static void SetPopup(GameObject popup, bool open)
@@ -117,7 +172,13 @@ public class MenuController : MonoBehaviour
     private void RefreshHeader()
     {
         PlayerProfile p = SaveSystem.Profile;
-        if (coinsText != null) coinsText.text = $"{p.coins:N0} เหรียญ";
+        if (coinsTexts != null)
+        {
+            foreach (TMP_Text t in coinsTexts)
+            {
+                if (t != null) t.text = p.coins.ToString("N0");
+            }
+        }
         if (bestScoreText != null) bestScoreText.text = $"Best: {p.bestScore:N0}";
     }
 
@@ -129,7 +190,7 @@ public class MenuController : MonoBehaviour
             // Deck ยังมีช่องว่าง → พาไปหน้า Deck แล้วบอก
             Show(deckScreen);
             DeckBuilderUI ui = deckScreen != null ? deckScreen.GetComponent<DeckBuilderUI>() : null;
-            if (ui != null) ui.ShowToast($"ใส่ปลาให้ครบ {GameSession.MaxDeck} layer ก่อนเล่น ({deck.Count}/{GameSession.MaxDeck})");
+            if (ui != null) ui.ShowToast($"Fill all {GameSession.MaxDeck} layers before playing ({deck.Count}/{GameSession.MaxDeck})");
             return;
         }
 

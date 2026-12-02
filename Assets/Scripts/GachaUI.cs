@@ -19,10 +19,15 @@ public class GachaUI : MonoBehaviour
     [Tooltip("ที่แสดงผล 10 ตัว (ควรมี GridLayoutGroup)")]
     [SerializeField] private Transform multiResultGrid;
 
+    [Header("ป๊อปอัปผลสุ่ม (ว่างได้ = แสดงผลในหน้าเลย)")]
+    [SerializeField] private GameObject resultPopup;
+    [SerializeField] private Button resultCloseButton;
+
     private void Awake()
     {
         pullButton.onClick.AddListener(PullOne);
         if (pullTenButton != null) pullTenButton.onClick.AddListener(PullTen);
+        if (resultCloseButton != null) resultCloseButton.onClick.AddListener(CloseResult);
     }
 
     private void OnEnable()
@@ -30,7 +35,18 @@ public class GachaUI : MonoBehaviour
         ShowSingle(null);
         ClearGrid();
         resultText.text = "";
+        CloseResult();
         Refresh();
+    }
+
+    private void OpenResult()
+    {
+        if (resultPopup != null) resultPopup.SetActive(true);
+    }
+
+    private void CloseResult()
+    {
+        if (resultPopup != null) resultPopup.SetActive(false);
     }
 
     private void Refresh()
@@ -38,17 +54,18 @@ public class GachaUI : MonoBehaviour
         int coins = SaveSystem.Profile.coins;
         bool hasPool = GachaSystem.GetPool().Count > 0;
 
-        pullButtonLabel.text = $"1 PULL\n<size=60%>{GachaSystem.PullCost} เหรียญ</size>";
+        // ข้อความ "1 PULL" อยู่ในรูปปุ่มแล้ว → label ใต้ปุ่มแสดงเฉพาะราคา
+        if (pullButtonLabel != null) pullButtonLabel.text = $"{GachaSystem.PullCost:N0} COINS";
         pullButton.interactable = GachaSystem.CanPull;
 
         if (pullTenButton != null)
         {
             int cost = GachaSystem.PullCost * MultiPullCount;
-            pullTenButtonLabel.text = $"{MultiPullCount} PULLS\n<size=60%>{cost} เหรียญ</size>";
+            if (pullTenButtonLabel != null) pullTenButtonLabel.text = $"{cost:N0} COINS";
             pullTenButton.interactable = hasPool && coins >= cost;
         }
 
-        pityText.text = $"อีก {GachaSystem.PullsUntilPity} ครั้ง การันตี Epic ขึ้นไป";
+        if (pityText != null) pityText.text = $"{GachaSystem.PullsUntilPity} more pulls to a guaranteed Epic+";
     }
 
     private void PullOne()
@@ -58,9 +75,10 @@ public class GachaUI : MonoBehaviour
         ClearGrid();
         ShowSingle(r.fish);
         resultText.text = r.isNew
-            ? $"ได้ปลาใหม่!\n{r.fish.displayName} [{r.fish.rarity}]"
-            : $"{r.fish.displayName} [{r.fish.rarity}]\nซ้ำ คืน {r.refund} เหรียญ";
+            ? $"New fish!\n{r.fish.displayName} [{r.fish.rarity}]"
+            : $"{r.fish.displayName} [{r.fish.rarity}]\nDuplicate: +{r.refund} Coins";
 
+        OpenResult();
         Refresh();
     }
 
@@ -87,7 +105,8 @@ public class GachaUI : MonoBehaviour
             AddGridIcon(r);
         }
 
-        resultText.text = $"ได้ปลาใหม่ {newCount} ตัว" + (refund > 0 ? $"  ·  ซ้ำ คืน {refund} เหรียญ" : "");
+        resultText.text = $"{newCount} new fish" + (refund > 0 ? $"  ·  Duplicates: +{refund} Coins" : "");
+        OpenResult();
         Refresh();
     }
 

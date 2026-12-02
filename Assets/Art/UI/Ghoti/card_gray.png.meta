@@ -1,0 +1,1822 @@
+fileFormatVersion: 2
+guid: 82d462ebf9152b641b0682758c056d26
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3949565944894910227
+    second: card_gray_0
+  - first:
+      213: 3103936071071435538
+    second: card_gray_1
+  - first:
+      213: 6530068203540091833
+    second: card_gray_2
+  - first:
+      213: 1884742412903487702
+    second: card_gray_3
+  - first:
+      213: 8241962537207327713
+    second: card_gray_4
+  - first:
+      213: 8741017481017364536
+    second: card_gray_5
+  - first:
+      213: -6524720638797815397
+    second: card_gray_6
+  - first:
+      213: 5540856963253987199
+    second: card_gray_7
+  - first:
+      213: 811698971633800349
+    second: card_gray_8
+  - first:
+      213: -4114922429728259823
+    second: card_gray_9
+  - first:
+      213: -6562069115010713732
+    second: card_gray_10
+  - first:
+      213: 5861770377293610018
+    second: card_gray_11
+  - first:
+      213: 1036587086127024506
+    second: card_gray_12
+  - first:
+      213: -2126417413654643893
+    second: card_gray_13
+  - first:
+      213: -6976390855662798118
+    second: card_gray_14
+  - first:
+      213: 3602163961229548478
+    second: card_gray_15
+  - first:
+      213: -6436771242115710349
+    second: card_gray_16
+  - first:
+      213: -6662317048698103751
+    second: card_gray_17
+  - first:
+      213: 3349691558988546830
+    second: card_gray_18
+  - first:
+      213: -362050081843810283
+    second: card_gray_19
+  - first:
+      213: -7400081289234509961
+    second: card_gray_20
+  - first:
+      213: 1789223533354992552
+    second: card_gray_21
+  - first:
+      213: 3155456860588632031
+    second: card_gray_22
+  - first:
+      213: -6409951253796232481
+    second: card_gray_23
+  - first:
+      213: -2661727852723482930
+    second: card_gray_24
+  - first:
+      213: -5481368311947559245
+    second: card_gray_25
+  - first:
+      213: -1237505024266775689
+    second: card_gray_26
+  - first:
+      213: 3443206249334768357
+    second: card_gray_27
+  - first:
+      213: 274831131219136370
+    second: card_gray_28
+  - first:
+      213: -1761908030529520217
+    second: card_gray_29
+  - first:
+      213: -2498868503432377403
+    second: card_gray_30
+  - first:
+      213: -5417959832543226739
+    second: card_gray_31
+  - first:
+      213: -849008592183144493
+    second: card_gray_32
+  - first:
+      213: 3360050579900313285
+    second: card_gray_33
+  - first:
+      213: -4277174221141384669
+    second: card_gray_34
+  - first:
+      213: 5569554562731905055
+    second: card_gray_35
+  - first:
+      213: 2470047065154562563
+    second: card_gray_36
+  - first:
+      213: -6799299487719476055
+    second: card_gray_37
+  - first:
+      213: -1881110638719772145
+    second: card_gray_38
+  - first:
+      213: -1821427028966165275
+    second: card_gray_39
+  - first:
+      213: 506757903865975159
+    second: card_gray_40
+  - first:
+      213: -8585012916164449518
+    second: card_gray_41
+  - first:
+      213: -4557983105642374501
+    second: card_gray_42
+  - first:
+      213: 3503851735870734358
+    second: card_gray_43
+  - first:
+      213: 6228564422430535093
+    second: card_gray_44
+  - first:
+      213: -1302751568386406890
+    second: card_gray_45
+  - first:
+      213: -7469007344017311463
+    second: card_gray_46
+  - first:
+      213: 513873420365659379
+    second: card_gray_47
+  - first:
+      213: -3267797938403709096
+    second: card_gray_48
+  - first:
+      213: 2057017895634332757
+    second: card_gray_49
+  - first:
+      213: -6041412431762629486
+    second: card_gray_50
+  - first:
+      213: -2537670443184547634
+    second: card_gray_51
+  - first:
+      213: 8212944753711043083
+    second: card_gray_52
+  - first:
+      213: 4298317665688296653
+    second: card_gray_53
+  - first:
+      213: 344249101789840233
+    second: card_gray_54
+  - first:
+      213: 5699977203783372483
+    second: card_gray_55
+  - first:
+      213: -5516117078117454874
+    second: card_gray_56
+  - first:
+      213: -2824689564809367619
+    second: card_gray_57
+  - first:
+      213: 3252301378894299802
+    second: card_gray_58
+  - first:
+      213: 9079621110735434587
+    second: card_gray_59
+  - first:
+      213: 6605699363811673217
+    second: card_gray_60
+  - first:
+      213: -7350219927603860729
+    second: card_gray_61
+  - first:
+      213: -1130375037542787342
+    second: card_gray_62
+  - first:
+      213: 122146264111653802
+    second: card_gray_63
+  - first:
+      213: -4372341385668675062
+    second: card_gray_64
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: card_gray_0
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 176
+        width: 187
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31fe07a1d4dafc630800000000000000
+      internalID: 3949565944894910227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_gray_1
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 168
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21b0cb94965631b20800000000000000
+      internalID: 3103936071071435538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_gray_2
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 168
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b3941fee667f9a50800000000000000
+      internalID: 6530068203540091833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_gray_3
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 168
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d8993e1d33f72a10800000000000000
+      internalID: 1884742412903487702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_gray_4
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 168
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ebe1528245516270800000000000000
+      internalID: 8241962537207327713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_gray_5
+      rect:
+        serializedVersion: 2
+        x: 91
+        y: 168
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 830158b46155e4970800000000000000
+      internalID: 8741017481017364536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_gray_6
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 168
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b91ebc106298375a0800000000000000
+      internalID: -6524720638797815397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_gray_7
+      rect:
+        serializedVersion: 2
+        x: 133
+        y: 168
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f77e0062d0415ec40800000000000000
+      internalID: 5540856963253987199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_gray_8
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 168
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9458c40aebb34b00800000000000000
+      internalID: 811698971633800349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_gray_9
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 168
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11182c91adbd4e6c0800000000000000
+      internalID: -4114922429728259823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_gray_10
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 157
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c77793048e8dee4a0800000000000000
+      internalID: -6562069115010713732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_gray_11
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 157
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22c3e75e911395150800000000000000
+      internalID: 5861770377293610018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_gray_12
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 157
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a79cb577672b26e00800000000000000
+      internalID: 1036587086127024506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_gray_13
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 157
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4bf8e6e0a27d72e0800000000000000
+      internalID: -2126417413654643893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_gray_14
+      rect:
+        serializedVersion: 2
+        x: 101
+        y: 157
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ada7fe1ba71ee2f90800000000000000
+      internalID: -6976390855662798118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_gray_15
+      rect:
+        serializedVersion: 2
+        x: 122
+        y: 157
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebb1dc3a9057df130800000000000000
+      internalID: 3602163961229548478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_gray_16
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 157
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3724e35a8aefba6a0800000000000000
+      internalID: -6436771242115710349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_gray_17
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 157
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 938125351f1ba83a0800000000000000
+      internalID: -6662317048698103751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_gray_18
+      rect:
+        serializedVersion: 2
+        x: 185
+        y: 157
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0303a8b9be7c7e20800000000000000
+      internalID: 3349691558988546830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_gray_19
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 147
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5107cc86e5db9faf0800000000000000
+      internalID: -362050081843810283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_gray_20
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 147
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77f89265641ad4990800000000000000
+      internalID: -7400081289234509961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_gray_21
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 147
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a3c469e25994d810800000000000000
+      internalID: 1789223533354992552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_gray_22
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 147
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd7647fdb4f6acb20800000000000000
+      internalID: 3155456860588632031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_gray_23
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 147
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd2e7e9cb474b07a0800000000000000
+      internalID: -6409951253796232481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_gray_24
+      rect:
+        serializedVersion: 2
+        x: 111
+        y: 147
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ece47a1de94af0bd0800000000000000
+      internalID: -2661727852723482930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_gray_25
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 147
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3be7843df844ee3b0800000000000000
+      internalID: -5481368311947559245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_gray_26
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 147
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77351dcacbf73dee0800000000000000
+      internalID: -1237505024266775689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_gray_27
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 147
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e2010447d9b8cf20800000000000000
+      internalID: 3443206249334768357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_gray_28
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 136
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27f098d257560d300800000000000000
+      internalID: 274831131219136370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_gray_29
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 136
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ad31613bf17c87e0800000000000000
+      internalID: -1761908030529520217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_gray_30
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 136
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cb4080f55c325dd0800000000000000
+      internalID: -2498868503432377403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_gray_31
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 136
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d841de5ec3a8fc4b0800000000000000
+      internalID: -5417959832543226739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_gray_32
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 136
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3df4ba30f27b734f0800000000000000
+      internalID: -849008592183144493
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_gray_33
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 136
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cead4a333c41ae20800000000000000
+      internalID: 3360050579900313285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_gray_34
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 136
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 322e86215bc64a4c0800000000000000
+      internalID: -4277174221141384669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_gray_35
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 136
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f109ac4bd580b4d40800000000000000
+      internalID: 5569554562731905055
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_gray_36
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 136
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30aa80908be574220800000000000000
+      internalID: 2470047065154562563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_gray_37
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 125
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a43cf0e32904a1a0800000000000000
+      internalID: -6799299487719476055
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_gray_38
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 115
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0a56e337d3f4e5e0800000000000000
+      internalID: -1881110638719772145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_gray_39
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 125
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e43d2a74cdf8b6e0800000000000000
+      internalID: -1821427028966165275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_gray_40
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 115
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7719d0fe0ad580700800000000000000
+      internalID: 506757903865975159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_gray_41
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 125
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21ba0e3fc38ebd880800000000000000
+      internalID: -8585012916164449518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_gray_42
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 115
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9a54ffb38aceb0c0800000000000000
+      internalID: -4557983105642374501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_gray_43
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 125
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 610063ee69e20a030800000000000000
+      internalID: 3503851735870734358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_gray_44
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 115
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5bdab93875e407650800000000000000
+      internalID: 6228564422430535093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_gray_45
+      rect:
+        serializedVersion: 2
+        x: 89
+        y: 125
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 616cebfc952bbede0800000000000000
+      internalID: -1302751568386406890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_gray_46
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 115
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9197013a461c85890800000000000000
+      internalID: -7469007344017311463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_gray_47
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 125
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fcf8683725a12700800000000000000
+      internalID: 513873420365659379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_gray_48
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 115
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85f61bba61376a2d0800000000000000
+      internalID: -3267797938403709096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_gray_49
+      rect:
+        serializedVersion: 2
+        x: 131
+        y: 125
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55ce7e5a0eefb8c10800000000000000
+      internalID: 2057017895634332757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_gray_50
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 115
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29cd82fe667982ca0800000000000000
+      internalID: -6041412431762629486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_gray_51
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 125
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec81af45d2268ccd0800000000000000
+      internalID: -2537670443184547634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_gray_52
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 115
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b02dadc4dbd3af170800000000000000
+      internalID: 8212944753711043083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_gray_53
+      rect:
+        serializedVersion: 2
+        x: 173
+        y: 125
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dcc132bb421b6ab30800000000000000
+      internalID: 4298317665688296653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_gray_54
+      rect:
+        serializedVersion: 2
+        x: 183
+        y: 115
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9634e62fbb407c400800000000000000
+      internalID: 344249101789840233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_gray_55
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 194
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ce055b21136a1f40800000000000000
+      internalID: 5699977203783372483
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_gray_56
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 104
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ebe75b3eb0d273b0800000000000000
+      internalID: -5516117078117454874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_gray_57
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 104
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbfe8c08ecfacc8d0800000000000000
+      internalID: -2824689564809367619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_gray_58
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 104
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9202876fde722d20800000000000000
+      internalID: 3252301378894299802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_gray_59
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 104
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b53f5885b4b410e70800000000000000
+      internalID: 9079621110735434587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_gray_60
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 104
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 184c409a2982cab50800000000000000
+      internalID: 6605699363811673217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_gray_61
+      rect:
+        serializedVersion: 2
+        x: 109
+        y: 104
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70bac224be5cef990800000000000000
+      internalID: -7350219927603860729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_gray_62
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 104
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f61b4074e91050f0800000000000000
+      internalID: -1130375037542787342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_gray_63
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 104
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa3240b4163f1b100800000000000000
+      internalID: 122146264111653802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_gray_64
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 104
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0aba76eca25253c0800000000000000
+      internalID: -4372341385668675062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      card_gray_0: 3949565944894910227
+      card_gray_1: 3103936071071435538
+      card_gray_10: -6562069115010713732
+      card_gray_11: 5861770377293610018
+      card_gray_12: 1036587086127024506
+      card_gray_13: -2126417413654643893
+      card_gray_14: -6976390855662798118
+      card_gray_15: 3602163961229548478
+      card_gray_16: -6436771242115710349
+      card_gray_17: -6662317048698103751
+      card_gray_18: 3349691558988546830
+      card_gray_19: -362050081843810283
+      card_gray_2: 6530068203540091833
+      card_gray_20: -7400081289234509961
+      card_gray_21: 1789223533354992552
+      card_gray_22: 3155456860588632031
+      card_gray_23: -6409951253796232481
+      card_gray_24: -2661727852723482930
+      card_gray_25: -5481368311947559245
+      card_gray_26: -1237505024266775689
+      card_gray_27: 3443206249334768357
+      card_gray_28: 274831131219136370
+      card_gray_29: -1761908030529520217
+      card_gray_3: 1884742412903487702
+      card_gray_30: -2498868503432377403
+      card_gray_31: -5417959832543226739
+      card_gray_32: -849008592183144493
+      card_gray_33: 3360050579900313285
+      card_gray_34: -4277174221141384669
+      card_gray_35: 5569554562731905055
+      card_gray_36: 2470047065154562563
+      card_gray_37: -6799299487719476055
+      card_gray_38: -1881110638719772145
+      card_gray_39: -1821427028966165275
+      card_gray_4: 8241962537207327713
+      card_gray_40: 506757903865975159
+      card_gray_41: -8585012916164449518
+      card_gray_42: -4557983105642374501
+      card_gray_43: 3503851735870734358
+      card_gray_44: 6228564422430535093
+      card_gray_45: -1302751568386406890
+      card_gray_46: -7469007344017311463
+      card_gray_47: 513873420365659379
+      card_gray_48: -3267797938403709096
+      card_gray_49: 2057017895634332757
+      card_gray_5: 8741017481017364536
+      card_gray_50: -6041412431762629486
+      card_gray_51: -2537670443184547634
+      card_gray_52: 8212944753711043083
+      card_gray_53: 4298317665688296653
+      card_gray_54: 344249101789840233
+      card_gray_55: 5699977203783372483
+      card_gray_56: -5516117078117454874
+      card_gray_57: -2824689564809367619
+      card_gray_58: 3252301378894299802
+      card_gray_59: 9079621110735434587
+      card_gray_6: -6524720638797815397
+      card_gray_60: 6605699363811673217
+      card_gray_61: -7350219927603860729
+      card_gray_62: -1130375037542787342
+      card_gray_63: 122146264111653802
+      card_gray_64: -4372341385668675062
+      card_gray_7: 5540856963253987199
+      card_gray_8: 811698971633800349
+      card_gray_9: -4114922429728259823
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
