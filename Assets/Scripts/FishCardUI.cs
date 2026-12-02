@@ -10,7 +10,8 @@ using UnityEngine.UI;
 ///   ช่อง Deck รับการวางด้วย onDropFish
 public class FishCardUI : MonoBehaviour,
     IPointerClickHandler, IInitializePotentialDragHandler,
-    IBeginDragHandler, IDragHandler, IEndDragHandler, IDropHandler
+    IBeginDragHandler, IDragHandler, IEndDragHandler, IDropHandler,
+    IPointerEnterHandler, IPointerExitHandler
 {
     [SerializeField] private Button button;
     [SerializeField] private Image icon;
@@ -47,6 +48,8 @@ public class FishCardUI : MonoBehaviour,
     private bool forwardingToScroll;
     private RectTransform ghost;
     private Canvas rootCanvas;
+    private CanvasGroup sourceGroup;   // ลดความทึบของการ์ดต้นทางระหว่างลาก
+    private bool slotHover;
 
     public static Color RarityColor(FishRarity rarity)
     {
@@ -214,6 +217,7 @@ public class FishCardUI : MonoBehaviour,
         }
 
         dragging = this;
+        SetSourceDim(true);
         CreateGhost();
         MoveGhost(e);
         onDragStarted?.Invoke(Fish);
@@ -245,6 +249,7 @@ public class FishCardUI : MonoBehaviour,
         if (SlotLayer <= 0 || dragging == null || dragging == this || dragging.Fish == null) return;
         FishData fish = dragging.Fish;
         dragging.EndDrag();
+        ResetSlotHover();
         onDropFish?.Invoke(fish, SlotLayer);
     }
 
@@ -254,22 +259,39 @@ public class FishCardUI : MonoBehaviour,
         rootCanvas = c != null ? c.rootCanvas : null;
         if (rootCanvas == null) return;
 
-        GameObject go = new GameObject("DragGhost", typeof(RectTransform), typeof(CanvasGroup), typeof(Image));
+        GameObject go = new GameObject("DragGhost", typeof(RectTransform), typeof(CanvasGroup));
         go.layer = gameObject.layer;
         go.transform.SetParent(rootCanvas.transform, false);
         go.transform.SetAsLastSibling();
 
         CanvasGroup cg = go.GetComponent<CanvasGroup>();
         cg.blocksRaycasts = false;
-        cg.alpha = 0.85f;
+        cg.alpha = 0.97f;
 
-        Image img = go.GetComponent<Image>();
-        img.sprite = Fish.sprite;
-        img.preserveAspect = true;
-        img.raycastTarget = false;
+        // ขนาดคงที่ ไม่ว่ารูปปลาจะกว้างแค่ไหน (กันปลาตัวยาวล้นจอ)
+        Vector2 size = icon != null ? icon.rectTransform.rect.size : new Vector2(160f, 160f);
+        float side = Mathf.Clamp(Mathf.Max(size.x, size.y), 120f, 170f);
 
         ghost = (RectTransform)go.transform;
-        ghost.sizeDelta = icon.rectTransform.rect.size * 1.15f;
+        ghost.sizeDelta = new Vector2(side, side);
+
+        // เงานุ่มๆ ใต้ตัวปลา ให้ดูเหมือนถูกยกขึ้นมา
+        RectTransform shadow = new GameObject("Shadow", typeof(RectTransform), typeof(Image)).GetComponent<RectTransform>();
+        shadow.SetParent(ghost, false);
+        shadow.anchorMin = Vector2.zero; shadow.anchorMax = Vector2.one;
+        shadow.offsetMin = new Vector2(10f, -18f); shadow.offsetMax = new Vector2(10f, -18f);
+        Image si = shadow.GetComponent<Image>();
+        si.sprite = Fish.sprite; si.preserveAspect = true; si.raycastTarget = false;
+        si.color = new Color(0.05f, 0.2f, 0.35f, 0.28f);
+
+        RectTransform body = new GameObject("Fish", typeof(RectTransform), typeof(Image)).GetComponent<RectTransform>();
+        body.SetParent(ghost, false);
+        body.anchorMin = Vector2.zero; body.anchorMax = Vector2.one;
+        body.offsetMin = Vector2.zero; body.offsetMax = Vector2.zero;
+        Image bi = body.GetComponent<Image>();
+        bi.sprite = Fish.sprite; bi.preserveAspect = true; bi.raycastTarget = false;
+
+        go.AddComponent<DragGhostMotion>();
     }
 
     private void MoveGhost(PointerEventData e)
@@ -279,20 +301,74 @@ public class FishCardUI : MonoBehaviour,
         if (RectTransformUtility.ScreenPointToLocalPointInRectangle(
                 (RectTransform)rootCanvas.transform, e.position, cam, out Vector2 local))
         {
-            ghost.localPosition = local;
+            ghost.localPosition = local + new Vector2(0f, 40f);   // ยกเหนือนิ้วเล็กน้อย จะได้ไม่บังรูป
         }
     }
 
     private void EndDrag()
     {
+        SetSourceDim(false);
         if (ghost != null) Destroy(ghost.gameObject);
         ghost = null;
         if (dragging == this) dragging = null;
+    }
+
+    private void SetSourceDim(bool dim)
+    {
+        if (sourceGroup == null) sourceGroup = gameObject.GetComponent<CanvasGroup>();
+        if (sourceGroup == null)
+        {
+            if (!dim) return;
+            sourceGroup = gameObject.AddComponent<CanvasGroup>();
+        }
+        sourceGroup.alpha = dim ? 0.45f : 1f;
+    }
+
+    // ช่อง Deck ขยายเล็กน้อยเมื่อลากปลาที่วางได้มาอยู่เหนือช่อง
+    public void OnPointerEnter(PointerEventData e)
+    {
+        if (SlotLayer <= 0 || dragging == null || dragging.Fish == null) return;
+        if (dragging.Fish.layer != SlotLayer) return;
+        slotHover = true;
+        transform.localScale = Vector3.one * 1.15f;
+    }
+
+    public void OnPointerExit(PointerEventData e) { ResetSlotHover(); }
+
+    private void ResetSlotHover()
+    {
+        if (!slotHover) return;
+        slotHover = false;
+        transform.localScale = Vector3.one;
     }
 
     private void OnDisable()
     {
         // การ์ดถูกสร้างใหม่ระหว่างลาก (เช่น วางสำเร็จแล้วรีเฟรช) → เก็บกวาดผีที่ลากอยู่
         EndDrag();
+        ResetSlotHover();
+    }
+
+    /// ปลาที่ลาก: เด้งขยายตอนยก แล้วเอียงตามทิศที่ลากเหมือนของที่ห้อยอยู่
+    private class DragGhostMotion : MonoBehaviour
+    {
+        private Vector3 last;
+        private float tilt;
+        private float pop;
+
+        private void Awake() { transform.localScale = Vector3.one * 0.8f; last = transform.localPosition; }
+
+        private void Update()
+        {
+            pop = Mathf.MoveTowards(pop, 1f, Time.unscaledDeltaTime * 10f);
+            float s = Mathf.Lerp(0.8f, 1.12f, 1f - (1f - pop) * (1f - pop));
+            transform.localScale = Vector3.one * s;
+
+            float vx = (transform.localPosition.x - last.x) / Mathf.Max(Time.unscaledDeltaTime, 0.0001f);
+            last = transform.localPosition;
+            float target = Mathf.Clamp(-vx * 0.02f, -14f, 14f);
+            tilt = Mathf.Lerp(tilt, target, Time.unscaledDeltaTime * 12f);
+            transform.localRotation = Quaternion.Euler(0f, 0f, tilt);
+        }
     }
 }

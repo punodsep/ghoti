@@ -17,10 +17,10 @@ MonoBehaviour:
   sprite: {fileID: 21300000, guid: 309878ef6fde447d9cbb0c90ac4630f6, type: 3}
   rarity: 1
   ability: {fileID: 0}
+  layer: 5
+  hitboxRadius: 0.42433998
+  hitboxOffset: {x: -0.006595403, y: -0.013664752}
   unlockType: 0
   unlockHint: 
   questType: 0
   questTarget: 0
-  layer: 5
-  hitboxRadius: 0.3661
-  hitboxOffset: {x: 0.0041, y: -0.0152}

@@ -23,6 +23,21 @@ public class GachaUI : MonoBehaviour
     [SerializeField] private GameObject resultPopup;
     [SerializeField] private Button resultCloseButton;
 
+    [Header("ฉากเปิดแคปซูล")]
+    [SerializeField] private TMP_FontAsset revealFont;
+    [SerializeField] private Sprite revealButtonSprite;
+
+    private GachaRevealFX reveal;
+
+    private GachaRevealFX Reveal()
+    {
+        if (reveal != null) return reveal;
+        Canvas c = GetComponentInParent<Canvas>();
+        if (c == null) return null;
+        reveal = GachaRevealFX.Create(c.rootCanvas, revealFont != null ? revealFont : (resultText != null ? resultText.font : null), revealButtonSprite);
+        return reveal;
+    }
+
     private void Awake()
     {
         pullButton.onClick.AddListener(PullOne);
@@ -78,8 +93,15 @@ public class GachaUI : MonoBehaviour
             ? $"New fish!\n{r.fish.displayName} [{r.fish.rarity}]"
             : $"{r.fish.displayName} [{r.fish.rarity}]\nDuplicate: +{r.refund} Coins";
 
-        OpenResult();
         Refresh();
+
+        GachaRevealFX fx = Reveal();
+        if (fx != null)
+        {
+            string sub = r.isNew ? "[" + r.fish.rarity + "]" : "[" + r.fish.rarity + "]  Duplicate: +" + r.refund + " Coins";
+            fx.Play(r.fish, "CONGRATULATIONS!", sub, r.isNew, null);
+        }
+        else OpenResult();
     }
 
     private void PullTen()
@@ -106,8 +128,16 @@ public class GachaUI : MonoBehaviour
         }
 
         resultText.text = $"{newCount} new fish" + (refund > 0 ? $"  ·  Duplicates: +{refund} Coins" : "");
-        OpenResult();
         Refresh();
+
+        // เปิดแคปซูลของปลาที่แรร์ที่สุดก่อน แล้วค่อยโชว์ตารางผลทั้ง 10 ตัว
+        GachaResult best = results[0];
+        foreach (GachaResult r in results)
+            if (r.fish.rarity > best.fish.rarity || (r.fish.rarity == best.fish.rarity && r.isNew && !best.isNew)) best = r;
+
+        GachaRevealFX fx = Reveal();
+        if (fx != null) fx.Play(best.fish, "", "BEST PULL  [" + best.fish.rarity + "]", best.isNew, OpenResult);
+        else OpenResult();
     }
 
     private void ShowSingle(FishData fish)

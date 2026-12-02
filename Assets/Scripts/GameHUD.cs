@@ -9,25 +9,25 @@ public class GameHUD : MonoBehaviour
 {
     [SerializeField] private FishDropper dropper;
 
-    [Header("คะแนน / ปลาตัวถัดไป")]
+    [Header("Score / next fish")]
     [SerializeField] private TMP_Text scoreText;
     [SerializeField] private Image nextFishImage;
 
-    [Header("ปลาตัวถัดไปเพิ่มเติม (Angelfish) — สร้างจาก NextFishImage อัตโนมัติ")]
+    [Header("Extra next-fish previews (Angelfish) - cloned from NextFishImage")]
     [SerializeField] private float extraPreviewScale = 0.65f;
     [SerializeField] private float extraPreviewSpacing = 6f;
 
-    [Header("ตัวคูณคะแนนชั่วคราว (Betta) — ว่างได้")]
+    [Header("Temporary score multiplier (Betta) - optional")]
     [SerializeField] private TMP_Text multiplierText;
 
-    [Header("สายวิวัฒนาการของ Deck")]
+    [Header("Deck evolution chain")]
     [SerializeField] private Transform chainContainer;
     [SerializeField] private Image chainIconPrefab;
-    [Tooltip("วงกลมรองหลังปลาแต่ละตัว (slot_fish) — ว่าง = ไม่มีวงกลม")]
+    [Tooltip("Ring behind each fish (slot_fish). Empty = no ring")]
     [SerializeField] private Sprite chainRingSprite;
     [SerializeField] private Vector2 chainSizeRange = new Vector2(72f, 130f);
 
-    [Header("Highscore / Pause (ว่างได้)")]
+    [Header("Highscore / Pause (optional)")]
     [SerializeField] private TMP_Text highScoreText;
     [SerializeField] private Button pauseButton;
     [SerializeField] private GameObject pausePanel;
@@ -117,7 +117,8 @@ public class GameHUD : MonoBehaviour
         {
             FishData data = GameManager.Instance.Deck[i];
             float t = count <= 1 ? 0f : i / (float)(count - 1);
-            float size = Mathf.Lerp(chainSizeRange.x, chainSizeRange.y, t);
+            // geometric growth (each circle ~11% bigger than the previous one) like the Figma row
+            float size = chainSizeRange.x * Mathf.Pow(chainSizeRange.y / chainSizeRange.x, t);
 
             Transform parent = chainContainer;
             if (chainRingSprite != null)

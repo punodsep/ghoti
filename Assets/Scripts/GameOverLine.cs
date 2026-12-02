@@ -9,6 +9,12 @@ public class GameOverLine : MonoBehaviour
 
     private float dangerTimer;
 
+    private void Awake()
+    {
+        // Hide the red debug marker; the line only works as an invisible trigger zone
+        if (TryGetComponent(out SpriteRenderer marker)) marker.enabled = false;
+    }
+
     private void Update()
     {
         GameManager gm = GameManager.Instance;
@@ -34,11 +40,5 @@ public class GameOverLine : MonoBehaviour
         {
             gm.GameOver();
         }
-    }
-
-    private void OnDrawGizmos()
-    {
-        Gizmos.color = Color.red;
-        Gizmos.DrawWireCube(transform.position, size);
     }
 }

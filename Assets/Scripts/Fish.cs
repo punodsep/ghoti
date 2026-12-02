@@ -6,6 +6,12 @@ public class Fish : MonoBehaviour
 {
     [SerializeField] private SpriteRenderer visual;
 
+    // Overall fish size multiplier (applies to both the sprite and the collider)
+    private const float FishScale = 0.88f;
+
+    // Collider is a bit larger than the equal-area circle so fins/tails don't overlap other fish
+    private const float ColliderScale = 1.12f;
+
     private static int nextUid;
     private int uid;
     private CircleCollider2D circle;
@@ -48,18 +54,22 @@ public class Fish : MonoBehaviour
         Data = data;
         Tier = tier;
         Diameter = diameter;
+        float d = diameter * FishScale;   // actual drawn/collider size
 
         // Hitbox = ขนาดของ layer (diameter) ส่วนรูปถูกขยาย/เลื่อนให้ "ตัวปลาจริง" พอดีกับวงกลมนั้น
         visual.sprite = data.sprite;
         Vector2 spriteSize = data.sprite.bounds.size;
         float spriteMax = Mathf.Max(spriteSize.x, spriteSize.y);
         float bodyRadius = Mathf.Max(0.01f, data.hitboxRadius) * spriteMax;
-        float s = diameter * 0.5f / bodyRadius;
+        float s = d * 0.5f / bodyRadius;
         visualScale = Vector3.one * s;
         visual.transform.localScale = visualScale;
         visual.transform.localPosition = -(Vector3)(data.hitboxOffset * spriteMax * s);
 
-        circle.radius = diameter * 0.5f;
+        // Smaller fish draw in front of bigger ones, so a big fish never hides a small one
+        visual.sortingOrder = 60 - Mathf.RoundToInt(diameter * 10f);
+
+        circle.radius = d * 0.5f * ColliderScale;
         circle.offset = Vector2.zero;
 
         // ปลาใหญ่หนักกว่า (ตามพื้นที่) → ดันปลาเล็กออกได้แบบ Suika

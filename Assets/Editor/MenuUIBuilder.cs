@@ -484,6 +484,8 @@ public static class MenuUIBuilder
         Wire(ui, "multiResultGrid", gridRt);
         Wire(ui, "resultPopup", popup.gameObject);
         Wire(ui, "resultCloseButton", ok);
+        Wire(ui, "revealFont", titleFont);
+        Wire(ui, "revealButtonSprite", GhotiAssets.Load("btn_plain_pink"));
 
         return root.gameObject;
     }

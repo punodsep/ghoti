@@ -17,11 +17,10 @@ MonoBehaviour:
   sprite: {fileID: 21300000, guid: bb59590bbc8f4befaa66c2b1a29d3fc7, type: 3}
   rarity: 3
   ability: {fileID: 11400000, guid: 62a9eb981b424114979fc5f1391c8c0c, type: 2}
+  layer: 7
+  hitboxRadius: 0.38030252
+  hitboxOffset: {x: 0.011195481, y: 0.0062579513}
   unlockType: 1
-  unlockHint: "\u0E23\u0E27\u0E21\u0E1B\u0E25\u0E32\u0E15\u0E31\u0E27\u0E2A\u0E38\u0E14\u0E17\u0E49\u0E32\u0E22\u0E02\u0E2D\u0E07
-    Deck 20 \u0E04\u0E23\u0E31\u0E49\u0E07"
+  unlockHint: "\u0E23\u0E27\u0E21\u0E1B\u0E25\u0E32\u0E15\u0E31\u0E27\u0E2A\u0E38\u0E14\u0E17\u0E49\u0E32\u0E22\u0E02\u0E2D\u0E07 Deck 20 \u0E04\u0E23\u0E31\u0E49\u0E07"
   questType: 3
   questTarget: 20
-  layer: 7
-  hitboxRadius: 0.3458
-  hitboxOffset: {x: 0.0023, y: 0.0115}
