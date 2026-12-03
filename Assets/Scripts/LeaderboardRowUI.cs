@@ -27,6 +27,17 @@ public class LeaderboardRowUI : MonoBehaviour
         if (background != null && isPlayer) background.color = playerTint;
     }
 
+    /// แถวว่าง (ยังไม่มีผู้เล่นอันดับนี้) — ไว้เติมให้ครบ 10 แถวตามดีไซน์ ไม่ให้แถวเดียวยืดเต็มกรอบ
+    public void SetEmpty(int rank)
+    {
+        rankText.text = "#" + rank;
+        nameText.text = "-";
+        scoreText.text = "";
+        if (avatarInitial != null) avatarInitial.text = "";
+        if (avatar != null) avatar.color = new Color(1f, 1f, 1f, 0.5f);
+        foreach (Graphic g in GetComponentsInChildren<Graphic>(true)) g.canvasRenderer.SetAlpha(0.6f);
+    }
+
     /// สีจากชื่อ (ไม่ใช้ GetHashCode เพราะค่าไม่คงที่ระหว่างแพลตฟอร์ม)
     private static Color AvatarColor(string s)
     {

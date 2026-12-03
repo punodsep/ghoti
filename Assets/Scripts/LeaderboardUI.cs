@@ -49,7 +49,7 @@ public class LeaderboardUI : MonoBehaviour
     [SerializeField] private TMPro.TMP_Text statusText;       // ไม่ผูก = ไม่แสดงสถานะ
     [SerializeField] private UnityEngine.UI.Button retryButton; // ไม่ผูก = ไม่มีปุ่ม
 
-    private ILeaderboardSource source = new LocalMockLeaderboard();
+    private ILeaderboardSource source = new UgsLeaderboard();   // ออฟไลน์/ยังไม่ตั้งค่า → จะแสดง Retry (สลับเป็น LocalMockLeaderboard ได้ถ้าต้องการข้อมูลจำลอง)
     private int requestId;   // กันผลของคำขอเก่าที่ตอบช้ากว่าคำขอใหม่
 
     public void SetSource(ILeaderboardSource newSource)
@@ -111,6 +111,13 @@ public class LeaderboardUI : MonoBehaviour
             {
                 LeaderboardRowUI row = Instantiate(rowPrefab, rowContainer);
                 row.Set(i + 1, entries[i].name, entries[i].score, entries[i].isPlayer);
+            }
+
+            // เติมแถวว่างให้ครบ rowCount — ถ้ามีผู้เล่นน้อย แถวจะไม่ยืดเต็มกรอบ
+            for (int i = entries.Count; i < rowCount; i++)
+            {
+                LeaderboardRowUI row = Instantiate(rowPrefab, rowContainer);
+                row.SetEmpty(i + 1);
             }
         });
     }

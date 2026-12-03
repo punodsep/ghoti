@@ -34,6 +34,7 @@ public static class ProgressService
         result.newlyUnlocked = CheckUnlocks();
 
         SaveSystem.Save();
+        if (result.newBest) UgsLeaderboard.Submit(p.bestScore);   // ส่งขึ้น Leaderboard ออนไลน์ (ไม่รอ ไม่บล็อกเกม)
         return result;
     }
 
