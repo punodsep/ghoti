@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -12,7 +13,8 @@ public struct LeaderboardEntry
 /// เมื่อทำ Unity Gaming Services Leaderboards แล้ว ให้เขียนคลาสใหม่ที่ implement interface นี้แล้วสลับใน LeaderboardUI
 public interface ILeaderboardSource
 {
-    List<LeaderboardEntry> GetTop(int count);
+    /// โหลดแบบ async: สำเร็จ → callback(entries, null), ล้มเหลว/ออฟไลน์ → callback(null, ข้อความ error)
+    void GetTop(int count, Action<List<LeaderboardEntry>, string> callback);
 }
 
 public class LocalMockLeaderboard : ILeaderboardSource
@@ -22,7 +24,7 @@ public class LocalMockLeaderboard : ILeaderboardSource
         "Coral", "Pearl", "Marina", "Kai", "Nami", "Reef", "Tide", "Splash", "Bubbles", "Finn", "Shelly", "Wave"
     };
 
-    public List<LeaderboardEntry> GetTop(int count)
+    public void GetTop(int count, Action<List<LeaderboardEntry>, string> callback)
     {
         List<LeaderboardEntry> list = new List<LeaderboardEntry>();
         for (int i = 0; i < Names.Length; i++)
@@ -33,18 +35,22 @@ public class LocalMockLeaderboard : ILeaderboardSource
         list.Add(new LeaderboardEntry { name = "You", score = SaveSystem.Profile.bestScore, isPlayer = true });
         list.Sort((a, b) => b.score.CompareTo(a.score));
         if (list.Count > count) list.RemoveRange(count, list.Count - count);
-        return list;
+        callback?.Invoke(list, null);
     }
 }
 
 /// หน้า Leaderboard: สร้างแถวตามจำนวนที่ตั้ง (10) ใต้ VerticalLayoutGroup
+/// โหลดแบบ async — ระหว่างโหลดแสดง "Loading...", ถ้าล้มเหลวแสดงข้อความ + ปุ่ม Retry (ถ้าผูกไว้)
 public class LeaderboardUI : MonoBehaviour
 {
     [SerializeField] private Transform rowContainer;
     [SerializeField] private LeaderboardRowUI rowPrefab;
     [SerializeField] private int rowCount = 10;
+    [SerializeField] private TMPro.TMP_Text statusText;       // ไม่ผูก = ไม่แสดงสถานะ
+    [SerializeField] private UnityEngine.UI.Button retryButton; // ไม่ผูก = ไม่มีปุ่ม
 
     private ILeaderboardSource source = new LocalMockLeaderboard();
+    private int requestId;   // กันผลของคำขอเก่าที่ตอบช้ากว่าคำขอใหม่
 
     public void SetSource(ILeaderboardSource newSource)
     {
@@ -52,23 +58,60 @@ public class LeaderboardUI : MonoBehaviour
         if (isActiveAndEnabled) Refresh();
     }
 
+    private void Awake()
+    {
+        if (retryButton != null) retryButton.onClick.AddListener(Refresh);
+    }
+
     private void OnEnable() { Refresh(); }
+
+    private void OnDisable() { requestId++; }
+
+    private void SetStatus(string message)
+    {
+        if (statusText != null)
+        {
+            statusText.text = message ?? "";
+            statusText.gameObject.SetActive(!string.IsNullOrEmpty(message));
+        }
+        if (retryButton != null) retryButton.gameObject.SetActive(message != null && message != "Loading...");
+    }
+
+    private void ClearRows()
+    {
+        if (rowContainer == null) return;
+        foreach (Transform child in rowContainer)
+        {
+            if (child.GetComponent<LeaderboardRowUI>() == null) continue;   // ข้ามข้อความสถานะ/ปุ่ม Retry
+            child.gameObject.SetActive(false);
+            Destroy(child.gameObject);
+        }
+    }
 
     private void Refresh()
     {
         if (rowContainer == null || rowPrefab == null) return;
 
-        foreach (Transform child in rowContainer)
-        {
-            child.gameObject.SetActive(false);
-            Destroy(child.gameObject);
-        }
+        int id = ++requestId;
+        ClearRows();
+        SetStatus("Loading...");
 
-        List<LeaderboardEntry> entries = source.GetTop(rowCount);
-        for (int i = 0; i < entries.Count; i++)
+        source.GetTop(rowCount, (entries, error) =>
         {
-            LeaderboardRowUI row = Instantiate(rowPrefab, rowContainer);
-            row.Set(i + 1, entries[i].name, entries[i].score, entries[i].isPlayer);
-        }
+            if (id != requestId || this == null) return;   // ถูกแทนที่/ปิดหน้าไปแล้ว
+
+            if (entries == null)
+            {
+                SetStatus(string.IsNullOrEmpty(error) ? "Can't load leaderboard" : error);
+                return;
+            }
+
+            SetStatus(null);
+            for (int i = 0; i < entries.Count; i++)
+            {
+                LeaderboardRowUI row = Instantiate(rowPrefab, rowContainer);
+                row.Set(i + 1, entries[i].name, entries[i].score, entries[i].isPlayer);
+            }
+        });
     }
 }

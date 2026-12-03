@@ -22,6 +22,15 @@ public static class IAPService
 #endif
     }
 
+#if UNITY_PURCHASING && !UNITY_EDITOR
+    /// เปิดร้านตั้งแต่เริ่มเกม — ถ้าครั้งก่อนจ่ายเงินแล้วแต่เกมปิด/ค้างก่อนได้เหรียญ Store จะส่งออเดอร์ค้างมาให้ HandlePending ให้เหรียญเอง
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+    private static void WarmUpStore()
+    {
+        GhotiIAPStore.Ensure();
+    }
+#endif
+
     public static void GrantCoins(int coins)
     {
         SaveSystem.Profile.coins += coins;

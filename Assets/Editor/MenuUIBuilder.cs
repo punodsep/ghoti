@@ -542,6 +542,24 @@ public static class MenuUIBuilder
         LeaderboardUI ui = root.gameObject.AddComponent<LeaderboardUI>();
         Wire(ui, "rowContainer", panel);
         Wire(ui, "rowPrefab", rowPrefab);
+
+        // สถานะการโหลด (Loading... / error) + ปุ่ม Retry — วางทับกลาง Panel ไม่รบกวน layout ของแถว
+        RectTransform status = Node("StatusOverlay", panel);
+        status.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+        Stretch(status);
+        TMP_Text statusTxt = Txt(status, "", 44f, new Color32(0x2B, 0x5C, 0x8A, 0xFF), bodyFont, null);
+        ((RectTransform)statusTxt.transform).anchorMin = new Vector2(0f, 0.45f);
+        ((RectTransform)statusTxt.transform).anchorMax = new Vector2(1f, 0.65f);
+        ((RectTransform)statusTxt.transform).offsetMin = ((RectTransform)statusTxt.transform).offsetMax = Vector2.zero;
+        RectTransform retry = Node("RetryButton", status);
+        Center(retry, 320f, 100f);
+        retry.anchoredPosition = new Vector2(0f, -40f);
+        Img(retry, null, new Color32(0xF2, 0x6D, 0x6D, 0xFF), false, true);
+        Button retryBtn = retry.gameObject.AddComponent<Button>();
+        TMP_Text retryLabel = Txt(retry, "Retry", 44f, Color.white, titleFont, outlineCream);
+        retry.gameObject.SetActive(false);
+        Wire(ui, "statusText", statusTxt);
+        Wire(ui, "retryButton", retryBtn);
         return root.gameObject;
     }
 
