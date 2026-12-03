@@ -22,7 +22,7 @@ public class UgsLeaderboard : ILeaderboardSource
     }
 
     /// เริ่ม Unity Services + ล็อกอินแบบไม่ระบุตัวตน (ทำครั้งเดียว ถ้าพังจะลองใหม่ครั้งหน้า)
-    private static Task EnsureSignedIn()
+    public static Task EnsureSignedIn()
     {
         if (signInTask == null || signInTask.IsFaulted || signInTask.IsCanceled)
             signInTask = SignIn();
