@@ -131,7 +131,13 @@ public static class MenuUIBuilder
             "• A fish stuck above the red line for 2 seconds = game over\n" +
             "• Build a 7-slot Deck (layers 1–7); every fish has its own ability");
         GameObject settingsPopup = BuildPopup(safe, "SettingsPopup", "Settings",
-            "Coming soon: sound, music, vibration, language");
+            "Coming soon: sound, music, language");
+
+        // ปุ่มเปิด/ปิดการสั่น (อยู่เหนือปุ่ม Close) — VibrationToggle จัดการข้อความและค่าเอง
+        RectTransform settingsPanel = (RectTransform)settingsPopup.transform.Find("Panel");
+        Button vibration = PlainButton(settingsPanel, "VibrationButton", "Vibration: ON", true, 620f, 120f);
+        vibration.gameObject.AddComponent<VibrationToggle>();
+        vibration.transform.SetSiblingIndex(settingsPanel.Find("CloseButton").GetSiblingIndex());
 
         Wire(mc, "titleScreen", title);
         Wire(mc, "deckScreen", deck);
