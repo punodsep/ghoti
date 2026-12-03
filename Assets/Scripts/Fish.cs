@@ -75,6 +75,8 @@ public class Fish : MonoBehaviour
         // ปลาใหญ่หนักกว่า (ตามพื้นที่) → ดันปลาเล็กออกได้แบบ Suika
         Body.mass = Mathf.Max(0.05f, diameter * diameter);
 
+        UpdateHat();
+
         if (held)
         {
             Body.simulated = false;   // ถือค้างอยู่: ไม่ชน ไม่ตก
@@ -84,6 +86,57 @@ public class Fish : MonoBehaviour
         {
             Ability.OnSpawned(this);
         }
+    }
+
+    // ---------------------------------------------------------------- หมวกซานต้า (กิจกรรม Remote Config)
+    // ภาพล้วน: เป็นลูกของ visual มี SpriteRenderer อย่างเดียว ไม่มี Collider จึงไม่กระทบ hitbox/ฟิสิกส์
+
+    private SpriteRenderer hat;
+
+    private void OnEnable()
+    {
+        GameConfig.Changed += UpdateHat;
+    }
+
+    private void OnDisable()
+    {
+        GameConfig.Changed -= UpdateHat;
+    }
+
+    private void UpdateHat()
+    {
+        if (Data == null || visual == null || visual.sprite == null) return;
+
+        bool want = GameConfig.ChristmasHats;
+        if (!want)
+        {
+            if (hat != null) hat.gameObject.SetActive(false);
+            return;
+        }
+
+        if (hat == null)
+        {
+            GameObject go = new GameObject("SantaHat");
+            go.transform.SetParent(visual.transform, false);
+            hat = go.AddComponent<SpriteRenderer>();
+            hat.sprite = SantaHatSprite.Pick(uid);   // แต่ละตัวได้หมวกต่างสี
+        }
+
+        // ปลาในเกมหันหัวไปทางซ้าย: วางหมวกบนหัว (ตำแหน่งเป็นสัดส่วนของสไปรต์ปลา)
+        // รูปหมวกกว้าง 1 หน่วย pivot กลางรูป — ศูนย์กลางขอบขนอยู่ที่ (-0.03, -0.28) จากกลางรูป
+        Bounds b = visual.sprite.bounds;
+        float m = Mathf.Max(b.size.x, b.size.y);
+        float hatWidth = 0.36f * m;
+        Quaternion rot = Quaternion.Euler(0f, 0f, 12f);
+        Vector3 head = b.center + new Vector3(-0.27f * m, 0.11f * m, 0f);   // จุดบนหัวที่ขอบหมวกจะวางอยู่
+        Transform t = hat.transform;
+        t.localPosition = head + rot * new Vector3(0.03f, 0.28f, 0f) * hatWidth;
+        t.localRotation = rot;
+        t.localScale = Vector3.one * hatWidth;
+
+        hat.sortingLayerID = visual.sortingLayerID;
+        hat.sortingOrder = visual.sortingOrder + 1;
+        hat.gameObject.SetActive(true);
     }
 
     public void Release()

@@ -11,9 +11,10 @@ public class GachaResult
 
 public static class GachaSystem
 {
-    public const int PullCost = 100;
-    public const int FreeAdPullsPerDay = 3;   // จำนวนครั้งที่สุ่มฟรีได้ต่อวันโดยดูโฆษณา
-    public const int PityLimit = 30;     // ครบกี่ครั้งการันตี Epic ขึ้นไป
+    // ค่าจริงมาจาก GameConfig (ปรับผ่าน Remote Config ได้)
+    public static int PullCost => GameConfig.PullCost;
+    public static int FreeAdPullsPerDay => GameConfig.FreeAdPullsPerDay;   // สุ่มฟรีต่อวันโดยดูโฆษณา
+    public static int PityLimit => GameConfig.PityLimit;                   // ครบกี่ครั้งการันตี Epic ขึ้นไป
 
     private static int RarityWeight(FishRarity r)
     {

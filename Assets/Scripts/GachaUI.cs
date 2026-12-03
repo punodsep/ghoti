@@ -57,6 +57,12 @@ public class GachaUI : MonoBehaviour
         resultText.text = "";
         CloseResult();
         Refresh();
+        GameConfig.Changed += Refresh;
+    }
+
+    private void OnDisable()
+    {
+        GameConfig.Changed -= Refresh;
     }
 
     private void OpenResult()

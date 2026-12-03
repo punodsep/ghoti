@@ -283,6 +283,8 @@ public class GameManager : MonoBehaviour
         mergeCount++;
         Merged?.Invoke(ctx, gained);
 
+        if (isTop) Haptics.Strong(); else Haptics.Tap();
+
         if (isTop)
         {
             topMergeCount++;

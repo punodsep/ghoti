@@ -14,7 +14,7 @@ public class ShopUI : MonoBehaviour
         public Button buyButton;
     }
 
-    public const int AdRewardCoins = 50;
+    public static int AdRewardCoins => GameConfig.AdRewardCoins;   // ปรับผ่าน Remote Config ได้
 
     [Header("โฆษณารายวัน")]
     [SerializeField] private Button adButton;
@@ -42,6 +42,12 @@ public class ShopUI : MonoBehaviour
     {
         SetStatus("");
         RefreshAd();
+        GameConfig.Changed += RefreshAd;
+    }
+
+    private void OnDisable()
+    {
+        GameConfig.Changed -= RefreshAd;
     }
 
     private void RefreshAd()
