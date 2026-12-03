@@ -14,6 +14,13 @@ public class UgsLeaderboard : ILeaderboardSource
 
     private static Task signInTask;
 
+    /// โปรเจกต์ปิด Domain Reload ตอนกด Play → static ค้างข้ามรอบ แต่ Unity Services ถูกรีเซ็ต ต้องล้างสถานะ sign-in ทุกครั้ง
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStatics()
+    {
+        signInTask = null;
+    }
+
     /// เริ่ม Unity Services + ล็อกอินแบบไม่ระบุตัวตน (ทำครั้งเดียว ถ้าพังจะลองใหม่ครั้งหน้า)
     private static Task EnsureSignedIn()
     {

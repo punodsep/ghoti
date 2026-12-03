@@ -29,6 +29,20 @@ public class PlayerProfile
 
     private static string TodayKey() => DateTime.Now.ToString("yyyy-MM-dd");
 
+    // สุ่มฟรีจากการดูโฆษณา (หน้า Gacha) — นับต่อวัน เซฟเก่าที่ไม่มีฟิลด์นี้ = ยังไม่เคยใช้
+    public string adPullDate = "";
+    public int adPullsToday;
+
+    public int AdPullsLeft(int maxPerDay) =>
+        adPullDate == TodayKey() ? Math.Max(0, maxPerDay - adPullsToday) : maxPerDay;
+
+    public void UseAdPull()
+    {
+        string today = TodayKey();
+        if (adPullDate != today) { adPullDate = today; adPullsToday = 0; }
+        adPullsToday++;
+    }
+
     public List<string> unlockedFishIds = new List<string>();
     public List<string> deckFishIds = new List<string>();
 

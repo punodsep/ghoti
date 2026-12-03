@@ -430,6 +430,13 @@ public static class MenuUIBuilder
         // ซ่อนข้อความการันตี Epic+ ไว้ก่อน (GachaUI ยังรองรับ ถ้า pityText = null จะข้าม)
         TMP_Text pity = null;
 
+        // ปุ่มสุ่มฟรีด้วยการดูโฆษณา (อยู่เหนือปุ่ม PULL)
+        RectTransform adRow = Node("AdPullRow", root);
+        LE(adRow, h: 120f);
+        HLG(adRow, 0f, Pad(0, 0, 0, 0), TextAnchor.MiddleCenter, false, false);
+        Button adPull = PlainButton(adRow, "AdPullButton", "Watch Ad: Free Pull", true, 880f, 110f);
+        TMP_Text adPullLabel = adPull.GetComponentInChildren<TMP_Text>();
+
         RectTransform buttons = Node("PullButtons", root);
         LE(buttons, h: 160f);
         HLG(buttons, 30f, Pad(0, 0, 0, 0), TextAnchor.MiddleCenter, false, false);
@@ -481,6 +488,8 @@ public static class MenuUIBuilder
         Wire(ui, "resultText", resultText);
         Wire(ui, "pullTenButton", ten);
         Wire(ui, "pullTenButtonLabel", tenLabel);
+        Wire(ui, "adPullButton", adPull);
+        Wire(ui, "adPullLabel", adPullLabel);
         Wire(ui, "multiResultGrid", gridRt);
         Wire(ui, "resultPopup", popup.gameObject);
         Wire(ui, "resultCloseButton", ok);

@@ -12,6 +12,7 @@ public class GachaResult
 public static class GachaSystem
 {
     public const int PullCost = 100;
+    public const int FreeAdPullsPerDay = 3;   // จำนวนครั้งที่สุ่มฟรีได้ต่อวันโดยดูโฆษณา
     public const int PityLimit = 30;     // ครบกี่ครั้งการันตี Epic ขึ้นไป
 
     private static int RarityWeight(FishRarity r)
@@ -49,15 +50,17 @@ public static class GachaSystem
     public static bool CanPull =>
         SaveSystem.Profile.coins >= PullCost && GetPool().Count > 0;
 
-    public static bool TryPull(out GachaResult result)
+    /// free = true: สุ่มฟรี (ไม่หักเหรียญ) ใช้กับรางวัลจากโฆษณา
+    public static bool TryPull(out GachaResult result, bool free = false)
     {
         result = null;
         PlayerProfile p = SaveSystem.Profile;
         List<FishData> pool = GetPool();
 
-        if (pool.Count == 0 || p.coins < PullCost) return false;
+        if (pool.Count == 0) return false;
+        if (!free && p.coins < PullCost) return false;
 
-        p.coins -= PullCost;
+        if (!free) p.coins -= PullCost;
         p.gachaPulls++;
         p.pityCounter++;
 

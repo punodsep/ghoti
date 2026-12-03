@@ -19,6 +19,10 @@ public class GachaUI : MonoBehaviour
     [Tooltip("ที่แสดงผล 10 ตัว (ควรมี GridLayoutGroup)")]
     [SerializeField] private Transform multiResultGrid;
 
+    [Header("สุ่มฟรีด้วยการดูโฆษณา (ว่างได้)")]
+    [SerializeField] private Button adPullButton;
+    [SerializeField] private TMP_Text adPullLabel;
+
     [Header("ป๊อปอัปผลสุ่ม (ว่างได้ = แสดงผลในหน้าเลย)")]
     [SerializeField] private GameObject resultPopup;
     [SerializeField] private Button resultCloseButton;
@@ -42,6 +46,7 @@ public class GachaUI : MonoBehaviour
     {
         pullButton.onClick.AddListener(PullOne);
         if (pullTenButton != null) pullTenButton.onClick.AddListener(PullTen);
+        if (adPullButton != null) adPullButton.onClick.AddListener(PullFree);
         if (resultCloseButton != null) resultCloseButton.onClick.AddListener(CloseResult);
     }
 
@@ -80,13 +85,52 @@ public class GachaUI : MonoBehaviour
             pullTenButton.interactable = hasPool && coins >= cost;
         }
 
+        if (adPullButton != null)
+        {
+            int left = SaveSystem.Profile.AdPullsLeft(GachaSystem.FreeAdPullsPerDay);
+            adPullButton.interactable = hasPool && left > 0;
+            if (adPullLabel != null)
+                adPullLabel.text = left > 0
+                    ? $"Watch Ad: Free Pull ({left}/{GachaSystem.FreeAdPullsPerDay})"
+                    : "Free pulls used today";
+        }
+
         if (pityText != null) pityText.text = $"{GachaSystem.PullsUntilPity} more pulls to a guaranteed Epic+";
     }
 
     private void PullOne()
     {
         if (!GachaSystem.TryPull(out GachaResult r)) return;
+        ShowPullResult(r);
+    }
 
+    /// สุ่มฟรี 1 ครั้งหลังดูโฆษณาจบ (ดูไม่จบ/ยังไม่พร้อม = ไม่ได้ ไม่ถูกนับโควตา)
+    private void PullFree()
+    {
+        if (SaveSystem.Profile.AdPullsLeft(GachaSystem.FreeAdPullsPerDay) <= 0) return;
+        if (adPullButton != null) adPullButton.interactable = false;
+
+        AdService.ShowRewarded(finished =>
+        {
+            if (this == null) return;
+
+            if (finished)
+            {
+                SaveSystem.Profile.UseAdPull();
+                if (GachaSystem.TryPull(out GachaResult r, true))
+                {
+                    ShowPullResult(r);
+                    return;
+                }
+            }
+
+            Refresh();
+            if (!finished && adPullLabel != null) adPullLabel.text = "Ad not ready, try again";
+        });
+    }
+
+    private void ShowPullResult(GachaResult r)
+    {
         ClearGrid();
         ShowSingle(r.fish);
         resultText.text = r.isNew
