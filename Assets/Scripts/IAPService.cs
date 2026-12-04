@@ -12,6 +12,33 @@ public static class IAPService
     public const string Coins100 = "com.ghoti.coins100";
     public const string Coins550 = "com.ghoti.coins550";
     public const string Coins1200 = "com.ghoti.coins1200";
+    /// ซื้อครั้งเดียว (Non-consumable) — เอาแบนเนอร์โฆษณาออก (ต้องสร้างสินค้าใน Play Console ด้วย ID นี้)
+    public const string RemoveAds = "com.ghoti.removeads";
+
+    /// ยิงเมื่อสถานะ Remove Ads เปลี่ยน (ซื้อ/กู้คืน)
+    public static event Action AdsRemovedChanged;
+
+    public static bool AdsRemoved => SaveSystem.Profile.adsRemoved;
+
+    public static void BuyRemoveAds(Action<bool, string> done)
+    {
+        if (AdsRemoved) { done?.Invoke(true, "Ads already removed"); return; }
+        GhotiIAPStore.Ensure().Buy(RemoveAds, 0, done);
+    }
+
+    /// ราคาที่ Store ส่งมา (เช่น "฿99.00") — null ถ้า Store ยังไม่พร้อม
+    public static string RemoveAdsPrice => GhotiIAPStore.Ensure().PriceOf(RemoveAds);
+
+    public static void GrantRemoveAds()
+    {
+        if (!SaveSystem.Profile.adsRemoved)
+        {
+            SaveSystem.Profile.adsRemoved = true;
+            SaveSystem.Save();
+        }
+        AdService.HideBanner();
+        AdsRemovedChanged?.Invoke();
+    }
 
     public static void Buy(string productId, int coins, Action<bool, string> done)
     {
@@ -75,6 +102,7 @@ public class GhotiIAPStore : MonoBehaviour
         store.OnPurchasePending += HandlePending;
         store.OnPurchaseFailed += HandleFailed;
         store.OnPurchaseDeferred += HandleDeferred;
+        store.OnPurchasesFetched += HandlePurchasesFetched;
 
         // Remote Catalog ต้องมี Unity Services + ล็อกอิน (Authentication) — ใช้ตัวเดียวกับ Leaderboard
         try { await UgsLeaderboard.EnsureSignedIn(); }
@@ -105,6 +133,7 @@ public class GhotiIAPStore : MonoBehaviour
         store.OnPurchasePending -= HandlePending;
         store.OnPurchaseFailed -= HandleFailed;
         store.OnPurchaseDeferred -= HandleDeferred;
+        store.OnPurchasesFetched -= HandlePurchasesFetched;
         if (instance == this) instance = null;
     }
 
@@ -124,9 +153,12 @@ public class GhotiIAPStore : MonoBehaviour
             if (result.Success)
             {
                 var list = provider.GetProducts(UnityEngine.Purchasing.UnityIAPServices.GetDefaultStore());
-                list.RemoveAll(d => !coinsById.ContainsKey(d.id));   // เอาเฉพาะแพ็กเหรียญของเรา (ตัด catalog/Test ฯลฯ)
+                list.RemoveAll(d => !coinsById.ContainsKey(d.id) && d.id != IAPService.RemoveAds);   // เอาเฉพาะสินค้าของเรา (ตัด catalog/Test ฯลฯ)
                 if (list.Count > 0)
                 {
+                    // Remove Ads ยังไม่อยู่ใน Cloud catalog ก็ยังขายได้ (ใช้ชนิด Non-consumable จากโค้ด)
+                    if (!list.Exists(d => d.id == IAPService.RemoveAds))
+                        list.Add(new UnityEngine.Purchasing.ProductDefinition(IAPService.RemoveAds, UnityEngine.Purchasing.ProductType.NonConsumable));
                     Debug.Log("[IAP] Cloud catalog loaded: " + list.Count + " products");
                     return list;
                 }
@@ -145,6 +177,7 @@ public class GhotiIAPStore : MonoBehaviour
         var defs = new System.Collections.Generic.List<UnityEngine.Purchasing.ProductDefinition>();
         foreach (string id in coinsById.Keys)
             defs.Add(new UnityEngine.Purchasing.ProductDefinition(id, UnityEngine.Purchasing.ProductType.Consumable));
+        defs.Add(new UnityEngine.Purchasing.ProductDefinition(IAPService.RemoveAds, UnityEngine.Purchasing.ProductType.NonConsumable));
         return defs;
     }
 
@@ -152,6 +185,34 @@ public class GhotiIAPStore : MonoBehaviour
     {
         ready = true;
         Debug.Log("[IAP] Store ready (" + products.Count + " products)");
+        store.FetchPurchases();   // กู้คืน Remove Ads (ซื้อไว้แล้วแต่ลงเกมใหม่/เครื่องใหม่) — ออเดอร์ค้างจะเข้า HandlePending เอง
+    }
+
+    /// สินค้าที่ซื้อแบบครั้งเดียวและยืนยันแล้ว → ให้สิทธิ์ซ้ำ (กู้คืนหลังลงเกมใหม่)
+    private void HandlePurchasesFetched(UnityEngine.Purchasing.Orders orders)
+    {
+        foreach (var confirmed in orders.ConfirmedOrders)
+        {
+            foreach (var item in confirmed.CartOrdered.Items())
+            {
+                if (item.Product != null && item.Product.definition.id == IAPService.RemoveAds)
+                {
+                    IAPService.GrantRemoveAds();
+                    return;
+                }
+            }
+        }
+    }
+
+    public string PriceOf(string productId)
+    {
+        if (!ready || store == null) return null;
+        foreach (var p in store.GetProducts())
+        {
+            if (p.definition != null && p.definition.id == productId && p.metadata != null)
+                return string.IsNullOrEmpty(p.metadata.localizedPriceString) ? null : p.metadata.localizedPriceString;
+        }
+        return null;
     }
 
     public void Buy(string productId, int coins, Action<bool, string> done)
@@ -169,14 +230,19 @@ public class GhotiIAPStore : MonoBehaviour
     private void HandlePending(UnityEngine.Purchasing.PendingOrder order)
     {
         int total = 0;
+        bool removeAds = false;
         foreach (var item in order.CartOrdered.Items())
         {
-            if (item.Product != null && coinsById.TryGetValue(item.Product.definition.id, out int c)) total += c;
+            if (item.Product == null) continue;
+            string id = item.Product.definition.id;
+            if (coinsById.TryGetValue(id, out int c)) total += c;
+            else if (id == IAPService.RemoveAds) removeAds = true;
         }
 
         if (total > 0) IAPService.GrantCoins(total);
+        if (removeAds) IAPService.GrantRemoveAds();
         store.ConfirmPurchase(order);   // ต้อง Confirm เสมอ ไม่งั้น Store จะส่งรายการเดิมมาอีก
-        Finish(true, $"Received {total} Coins");
+        Finish(true, removeAds && total == 0 ? "Ads removed, thank you!" : $"Received {total} Coins");
     }
 
     private void Finish(bool ok, string message)

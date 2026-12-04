@@ -43,6 +43,9 @@ public class PlayerProfile
         adPullsToday++;
     }
 
+    // ซื้อ Remove Ads แล้ว (IAP แบบซื้อครั้งเดียว) — ซ่อนแบนเนอร์โฆษณาในเกม (โฆษณา Rewarded ที่ผู้เล่นกดดูเองยังอยู่)
+    public bool adsRemoved;
+
     public List<string> unlockedFishIds = new List<string>();
     public List<string> deckFishIds = new List<string>();
 

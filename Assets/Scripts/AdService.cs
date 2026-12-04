@@ -15,6 +15,12 @@ public static class AdService
     // รหัสทดสอบที่ Google เผยแพร่ให้ทุกคนใช้ได้ (Android Rewarded)
     private const string RewardedUnitId = "ca-app-pub-3940256099942544/5224354917";
 
+    // แบนเนอร์ (ช่อง AdBar ด้านล่างในหน้าเกม) — รหัสทดสอบของ Google (Android Banner)
+    private const string BannerUnitId = "ca-app-pub-3940256099942544/6300978111";
+
+    private static BannerView banner;
+    private static bool wantBanner;
+
     private static RewardedAd rewarded;
     private static bool initialized;
     private static bool loading;
@@ -26,6 +32,8 @@ public static class AdService
     private static void ResetStatics()
     {
         rewarded = null;
+        banner = null;
+        wantBanner = false;
         initialized = false;
         loading = false;
         earned = false;
@@ -44,6 +52,7 @@ public static class AdService
                 {
                     initialized = true;
                     Load();
+                    if (wantBanner) ShowBanner();
                 });
             });
         }
@@ -71,6 +80,37 @@ public static class AdService
                 rewarded = ad;
             });
         });
+    }
+
+    /// แสดงแบนเนอร์ติดขอบล่างของจอ — ไม่แสดงถ้าซื้อ Remove Ads แล้ว (เรียกซ้ำได้ ถ้ายังไม่พร้อมจะรอ Init เสร็จแล้วค่อยแสดง)
+    public static void ShowBanner()
+    {
+        if (SaveSystem.Profile.adsRemoved) { HideBanner(); return; }
+
+        wantBanner = true;
+        if (!initialized || banner != null) return;
+
+        try
+        {
+            banner = new BannerView(BannerUnitId, AdSize.Banner, AdPosition.Bottom);
+            banner.LoadAd(new AdRequest());
+        }
+        catch (Exception e)
+        {
+            Debug.LogWarning("[AdService] แสดงแบนเนอร์ไม่สำเร็จ: " + e.Message);
+            banner = null;
+        }
+    }
+
+    /// เอาแบนเนอร์ออก (ออกจากหน้าเกม หรือซื้อ Remove Ads)
+    public static void HideBanner()
+    {
+        wantBanner = false;
+        if (banner == null) return;
+
+        try { banner.Destroy(); }
+        catch (Exception e) { Debug.LogWarning("[AdService] ปิดแบนเนอร์ไม่สำเร็จ: " + e.Message); }
+        banner = null;
     }
 
     public static void ShowRewarded(Action<bool> onFinished)
