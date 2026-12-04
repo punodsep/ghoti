@@ -18,6 +18,8 @@ public class GachaUI : MonoBehaviour
     [SerializeField] private TMP_Text pullTenButtonLabel;
     [Tooltip("ที่แสดงผล 10 ตัว (ควรมี GridLayoutGroup)")]
     [SerializeField] private Transform multiResultGrid;
+    [Tooltip("การ์ดปลาแบบเดียวกับหน้า Collection (ว่าง = ใช้ไอคอนแบบเดิม)")]
+    [SerializeField] private FishCardUI cardPrefab;
 
     [Header("สุ่มฟรีด้วยการดูโฆษณา (ว่างได้)")]
     [SerializeField] private Button adPullButton;
@@ -44,6 +46,9 @@ public class GachaUI : MonoBehaviour
 
     private void Awake()
     {
+        // ข้อความผลสุ่มใช้ฟอนต์ Cherry Bomb เหมือนส่วนอื่นของเกม
+        if (revealFont != null && resultText != null) resultText.font = revealFont;
+
         pullButton.onClick.AddListener(PullOne);
         if (pullTenButton != null) pullTenButton.onClick.AddListener(PullTen);
         if (adPullButton != null) adPullButton.onClick.AddListener(PullFree);
@@ -208,8 +213,88 @@ public class GachaUI : MonoBehaviour
         }
     }
 
-    /// ไอคอนผลสุ่ม 1 ช่อง: กรอบสีตามความแรร์ + รูปปลา + ป้าย NEW
+    /// ผลสุ่ม 1 ช่อง: การ์ดปลาแบบเดียวกับหน้า Collection + ป้าย New (ถ้าไม่มี cardPrefab ใช้ไอคอนแบบเดิม)
     private void AddGridIcon(GachaResult r)
+    {
+        if (multiResultGrid == null) return;
+        if (cardPrefab == null) { AddLegacyIcon(r); return; }
+
+        // ขนาดช่องให้สัดส่วนเท่าการ์ดใน Collection (210 x 250)
+        GridLayoutGroup grid = multiResultGrid.GetComponent<GridLayoutGroup>();
+        if (grid != null) grid.cellSize = new Vector2(grid.cellSize.x, grid.cellSize.x * 250f / 210f);
+
+        FishCardUI card = Instantiate(cardPrefab, multiResultGrid);
+        card.name = r.fish.displayName;
+        card.Setup(r.fish, true, false, false, null, r.fish.layer);   // เลข layer มุมซ้ายบนเหมือนหน้า Collection
+        card.gameObject.AddComponent<CanvasGroup>().blocksRaycasts = false;   // เป็นแค่ผลลัพธ์ ไม่ต้องแตะ/ลาก
+
+        if (r.isNew) AddNewBadge(card.transform);
+    }
+
+    /// ป้าย "New" สีแดงมุมขวาบนของการ์ด
+    private void AddNewBadge(Transform card)
+    {
+        GameObject badge = new GameObject("NewBadge", typeof(RectTransform));
+        badge.layer = card.gameObject.layer;
+        badge.transform.SetParent(card, false);
+        Image bg = badge.AddComponent<Image>();
+        bg.sprite = RoundedSprite();
+        bg.type = Image.Type.Sliced;
+        bg.color = new Color32(0xE6, 0x2E, 0x3E, 0xFF);
+        bg.raycastTarget = false;
+        RectTransform rt = (RectTransform)badge.transform;
+        rt.anchorMin = rt.anchorMax = new Vector2(1f, 1f);
+        rt.pivot = new Vector2(0.5f, 0.5f);
+        rt.sizeDelta = new Vector2(62f, 34f);
+        rt.anchoredPosition = new Vector2(-14f, -10f);
+        rt.localRotation = Quaternion.Euler(0f, 0f, 12f);
+
+        GameObject label = new GameObject("Label", typeof(RectTransform));
+        label.layer = badge.layer;
+        label.transform.SetParent(badge.transform, false);
+        TextMeshProUGUI t = label.AddComponent<TextMeshProUGUI>();
+        if (revealFont != null) t.font = revealFont;
+        t.text = "New";
+        t.fontSize = 24f;
+        t.color = Color.white;
+        t.alignment = TextAlignmentOptions.Center;
+        t.raycastTarget = false;
+        RectTransform lrt = (RectTransform)label.transform;
+        lrt.anchorMin = Vector2.zero;
+        lrt.anchorMax = Vector2.one;
+        lrt.offsetMin = lrt.offsetMax = Vector2.zero;
+    }
+
+    private static Sprite roundedSprite;
+
+    private static Sprite RoundedSprite()
+    {
+        if (roundedSprite != null) return roundedSprite;
+        const int S = 32;
+        const float radius = 12f;
+        Texture2D tex = new Texture2D(S, S, TextureFormat.RGBA32, false);
+        tex.filterMode = FilterMode.Bilinear;
+        Color32[] px = new Color32[S * S];
+        float half = S * 0.5f;
+        for (int y = 0; y < S; y++)
+        {
+            for (int x = 0; x < S; x++)
+            {
+                float qx = Mathf.Abs(x + 0.5f - half) - (half - radius);
+                float qy = Mathf.Abs(y + 0.5f - half) - (half - radius);
+                float d = new Vector2(Mathf.Max(qx, 0f), Mathf.Max(qy, 0f)).magnitude + Mathf.Min(Mathf.Max(qx, qy), 0f) - radius;
+                px[y * S + x] = new Color32(255, 255, 255, (byte)(Mathf.Clamp01(0.5f - d) * 255f));
+            }
+        }
+        tex.SetPixels32(px);
+        tex.Apply();
+        roundedSprite = Sprite.Create(tex, new Rect(0, 0, S, S), new Vector2(0.5f, 0.5f), 100f, 0,
+            SpriteMeshType.FullRect, new Vector4(14f, 14f, 14f, 14f));
+        return roundedSprite;
+    }
+
+    /// ไอคอนผลสุ่ม 1 ช่อง: กรอบสีตามความแรร์ + รูปปลา + ป้าย NEW
+    private void AddLegacyIcon(GachaResult r)
     {
         if (multiResultGrid == null) return;
 

@@ -25,6 +25,14 @@ public static class SaveTools
         EditorUtility.RevealInFinder(Application.persistentDataPath);
     }
 
+    [MenuItem("Tools/Fish/Add 2000 Coins (debug)")]
+    private static void AddCoins()
+    {
+        SaveSystem.Profile.coins += 2000;
+        SaveSystem.Save();
+        Debug.Log($"เพิ่มเหรียญ 2000 (ตอนนี้ {SaveSystem.Profile.coins})");
+    }
+
     [MenuItem("Tools/Fish/Unlock All Fish (debug)")]
     private static void UnlockAll()
     {

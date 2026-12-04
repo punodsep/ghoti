@@ -38,6 +38,11 @@ public class DeckBuilderUI : MonoBehaviour
     [SerializeField] private Sprite tabSprite;
     [SerializeField] private Color chipOnColor = new Color(0.22f, 0.56f, 0.95f);
     [SerializeField] private Color chipOffColor = new Color32(0xD6, 0xD6, 0xD6, 0xFF);
+    [Header("ปุ่ม Gradient + Stroke + Halftone (สร้างด้วยโค้ด)")]
+    [Tooltip("สีปุ่มบนแถบค้นหา (Filter / Clear / Reset Deck)")]
+    [SerializeField] private Color buttonColor = new Color32(0x04, 0xE0, 0xD6, 0xFF);
+    [Tooltip("สีปุ่มตอนยังไม่ได้เลือก (เลข Layer / ความแรร์ ในป๊อปอัป)")]
+    [SerializeField] private Color buttonOffColor = new Color32(0xCF, 0xF5, 0xF3, 0xFF);
 
     private FishData selected;     // ปลาที่แตะเลือกไว้ (ไฮไลต์) — แตะช่อง Deck เพื่อใส่
     private FishData detailFish;   // ปลาที่เปิดป๊อปอัปรายละเอียดอยู่
@@ -213,14 +218,14 @@ public class DeckBuilderUI : MonoBehaviour
         foreach (var chip in chips)
         {
             bool on = layerFilter.Contains(chip.layer);
-            chip.bg.color = on ? chipOnColor : chipOffColor;
+            chip.bg.color = on ? chipOnColor : buttonOffColor;
             chip.label.color = on ? Color.white : labelColor;
         }
 
         foreach (var chip in rarityChips)
         {
             bool on = rarityFilter.Contains(chip.rarity);
-            chip.bg.color = on ? FishCardUI.RarityColor(chip.rarity) : chipOffColor;
+            chip.bg.color = on ? FishCardUI.RarityColor(chip.rarity) : buttonOffColor;
             chip.label.color = on ? Color.white : labelColor;
         }
     }
@@ -425,10 +430,10 @@ public class DeckBuilderUI : MonoBehaviour
         RectTransform deckRt = deckContainer as RectTransform;
         bool aboveDeck = toolbarParent != null && deckRt != null && deckRt.parent == transform;
 
-        Button b = NewButton(aboveDeck ? transform : searchInput.transform.parent, "ResetDeckButton", "Reset Deck", out resetLabel);
+        Button b = NewButton(aboveDeck ? transform : searchInput.transform.parent, "ResetDeckButton", "Reset Deck", out resetLabel, buttonColor);
         resetLabel.enableAutoSizing = true;
         resetLabel.fontSizeMin = 16f;
-        resetLabel.fontSizeMax = toolbarHeight * 0.36f;
+        resetLabel.fontSizeMax = toolbarHeight * 0.48f;
         b.onClick.AddListener(OnResetDeckPressed);
 
         if (aboveDeck)
@@ -530,6 +535,17 @@ public class DeckBuilderUI : MonoBehaviour
         if (toolbarParent != null)
         {
             Stretch((RectTransform)row.transform);
+
+            // ล็อกความสูงของแถบค้นหา — ไม่ให้ Layout Group ของหน้าดันให้สูงเต็มพื้นที่ที่เหลือ
+            Transform wrap = toolbarParent.parent;
+            if (wrap != null)
+            {
+                LayoutElement wrapLe = wrap.GetComponent<LayoutElement>();
+                if (wrapLe == null) wrapLe = wrap.gameObject.AddComponent<LayoutElement>();
+                wrapLe.minHeight = toolbarHeight;
+                wrapLe.preferredHeight = toolbarHeight;
+                wrapLe.flexibleHeight = 0f;
+            }
         }
         else
         {
@@ -553,10 +569,17 @@ public class DeckBuilderUI : MonoBehaviour
         searchInput = searchGo.GetComponent<TMP_InputField>();
         searchInput.lineType = TMP_InputField.LineType.SingleLine;
         searchInput.onFocusSelectAll = true;   // แตะแล้วพิมพ์ทับได้เลย
+        // เคอร์เซอร์กะพริบตอนแตะช่องค้นหา (ค่าเริ่มต้นของ TMP มองไม่เห็นบนพื้นสว่าง)
+        searchInput.customCaretColor = true;
+        searchInput.caretColor = labelColor;
+        searchInput.caretWidth = 3;
+        searchInput.caretBlinkRate = 0.85f;
+        searchInput.selectionColor = new Color(chipOnColor.r, chipOnColor.g, chipOnColor.b, 0.35f);
+        searchInput.shouldHideMobileInput = true;   // พิมพ์ในช่องเลย เคอร์เซอร์จึงโผล่บนมือถือ
         foreach (TMP_Text t in searchGo.GetComponentsInChildren<TMP_Text>(true))
         {
             if (font != null) t.font = font;
-            t.fontSize = toolbarHeight * 0.42f;
+            t.fontSize = toolbarHeight * 0.56f;
             t.alignment = TextAlignmentOptions.MidlineLeft;
             t.color = labelColor;
         }
@@ -573,7 +596,7 @@ public class DeckBuilderUI : MonoBehaviour
         searchInput.onValueChanged.AddListener(OnSearchChanged);
 
         // ปุ่ม Layer ▼
-        Button layerButton = NewButton(row.transform, "FilterButton", "Filter", out layerButtonLabel);
+        Button layerButton = NewButton(row.transform, "FilterButton", "Filter", out layerButtonLabel, buttonColor);
         LayoutElement le = layerButton.gameObject.AddComponent<LayoutElement>();
         le.preferredWidth = layerButtonWidth;
         le.minWidth = layerButtonWidth;
@@ -581,7 +604,7 @@ public class DeckBuilderUI : MonoBehaviour
         layerButtonLabel.alignment = TextAlignmentOptions.MidlineLeft;
         layerButtonLabel.margin = new Vector4(18f, 0f, 46f, 0f);
         layerButtonLabel.enableAutoSizing = true;
-        layerButtonLabel.fontSizeMax = toolbarHeight * 0.4f;
+        layerButtonLabel.fontSizeMax = toolbarHeight * 0.53f;
         layerButtonLabel.fontSizeMin = 16f;
 
         GameObject arrow = NewUI("Arrow", layerButton.transform);
@@ -598,11 +621,11 @@ public class DeckBuilderUI : MonoBehaviour
         layerButton.onClick.AddListener(TogglePopup);
 
         // ปุ่ม Clear: ล้างคำค้นหา + ตัวกรอง layer
-        Button clear = NewButton(row.transform, "ClearButton", "Clear", out TMP_Text clearLabel);
+        Button clear = NewButton(row.transform, "ClearButton", "Clear", out TMP_Text clearLabel, buttonColor);
         LayoutElement cle = clear.gameObject.AddComponent<LayoutElement>();
         cle.preferredWidth = toolbarHeight * 1.7f;
         cle.minWidth = toolbarHeight * 1.7f;
-        clearLabel.fontSize = toolbarHeight * 0.38f;
+        clearLabel.fontSize = toolbarHeight * 0.5f;
         clear.onClick.AddListener(ClearAllFilters);
     }
 
@@ -774,17 +797,121 @@ public class DeckBuilderUI : MonoBehaviour
         return t;
     }
 
-    private Button NewButton(Transform parent, string name, string text, out TMP_Text label)
+    private Button NewButton(Transform parent, string name, string text, out TMP_Text label, Color? fill = null)
     {
         GameObject go = NewUI(name, parent);
         Image img = go.AddComponent<Image>();
-        StyleBackground(img, chipOffColor);
+        StyleButtonBackground(img, fill ?? buttonOffColor);
         Button b = go.AddComponent<Button>();
         b.targetGraphic = img;
+        AddHalftone(go.transform);
 
-        label = NewLabel(go.transform, text, toolbarHeight * 0.4f);
+        label = NewLabel(go.transform, text, toolbarHeight * 0.53f);
         Stretch((RectTransform)label.transform);
         return b;
+    }
+
+    // ---------------------------------------------------------------- ปุ่ม Gradient + Stroke + Halftone
+
+    /// พื้นปุ่ม: ไล่สีบน→ล่าง + ขอบ (Stroke) เข้มกว่า — สไปรต์เป็นโทนเทา คูณสีด้วย Image.color
+    private static void StyleButtonBackground(Image img, Color color)
+    {
+        img.sprite = ButtonSprite();
+        img.type = Image.Type.Sliced;
+        img.color = color;
+    }
+
+    /// ลายจุด Halftone จางๆ ครึ่งล่างของปุ่ม (ไม่รับการแตะ)
+    private static void AddHalftone(Transform button)
+    {
+        GameObject go = new GameObject("Halftone", typeof(RectTransform));
+        go.layer = button.gameObject.layer;
+        go.transform.SetParent(button, false);
+        Image dots = go.AddComponent<Image>();
+        dots.sprite = HalftoneSprite();
+        dots.type = Image.Type.Tiled;
+        dots.color = new Color(0f, 0f, 0f, 0.13f);
+        dots.raycastTarget = false;
+        RectTransform rt = (RectTransform)go.transform;
+        rt.anchorMin = Vector2.zero;
+        rt.anchorMax = new Vector2(1f, 0.52f);
+        rt.offsetMin = new Vector2(14f, 9f);
+        rt.offsetMax = new Vector2(-14f, 0f);
+    }
+
+    private static Sprite buttonSprite;
+    private static Sprite halftoneSprite;
+
+    private static Sprite ButtonSprite()
+    {
+        if (buttonSprite != null) return buttonSprite;
+
+        const int S = 96;
+        const float radius = 34f, stroke = 6f;
+        Texture2D tex = new Texture2D(S, S, TextureFormat.RGBA32, false);
+        tex.wrapMode = TextureWrapMode.Clamp;
+        tex.filterMode = FilterMode.Bilinear;
+        Color32[] px = new Color32[S * S];
+        float half = S * 0.5f;
+        for (int y = 0; y < S; y++)
+        {
+            float t = (y + 0.5f) / S;   // 0 = ล่าง, 1 = บน
+            for (int x = 0; x < S; x++)
+            {
+                // ระยะถึงขอบสี่เหลี่ยมมน (ติดลบ = อยู่ข้างใน)
+                float qx = Mathf.Abs(x + 0.5f - half) - (half - radius);
+                float qy = Mathf.Abs(y + 0.5f - half) - (half - radius);
+                float d = new Vector2(Mathf.Max(qx, 0f), Mathf.Max(qy, 0f)).magnitude
+                          + Mathf.Min(Mathf.Max(qx, qy), 0f) - radius;
+                float alpha = Mathf.Clamp01(0.5f - d);
+
+                float grey = Mathf.Lerp(0.72f, 0.94f, t);                      // Gradient
+                float band = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.52f, 0.62f, t)) * (1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.86f, 0.92f, t)));
+                float inner = Mathf.Clamp01(-(d + stroke + 3f));                // เว้นห่างขอบ
+                grey = Mathf.Lerp(grey, 1f, band * inner * 0.7f);               // ประกายด้านบน
+                grey = Mathf.Lerp(grey, 0.5f, Mathf.Clamp01(d + stroke + 0.5f)); // Stroke
+
+                byte g = (byte)(Mathf.Clamp01(grey) * 255f);
+                px[y * S + x] = new Color32(g, g, g, (byte)(alpha * 255f));
+            }
+        }
+        tex.SetPixels32(px);
+        tex.Apply();
+        buttonSprite = Sprite.Create(tex, new Rect(0, 0, S, S), new Vector2(0.5f, 0.5f), 100f, 0,
+            SpriteMeshType.FullRect, new Vector4(38f, 38f, 38f, 38f));
+        return buttonSprite;
+    }
+
+    private static Sprite HalftoneSprite()
+    {
+        if (halftoneSprite != null) return halftoneSprite;
+
+        const int S = 16;
+        Texture2D tex = new Texture2D(S, S, TextureFormat.RGBA32, false);
+        tex.wrapMode = TextureWrapMode.Repeat;
+        tex.filterMode = FilterMode.Bilinear;
+        Color32[] px = new Color32[S * S];
+        for (int y = 0; y < S; y++)
+        {
+            for (int x = 0; x < S; x++)
+            {
+                // จุดวางสลับแนวทแยง (2 จุดต่อ tile)
+                float a = 0f;
+                a = Mathf.Max(a, DotAlpha(x + 0.5f, y + 0.5f, 4f, 4f));
+                a = Mathf.Max(a, DotAlpha(x + 0.5f, y + 0.5f, 12f, 12f));
+                px[y * S + x] = new Color32(255, 255, 255, (byte)(a * 255f));
+            }
+        }
+        tex.SetPixels32(px);
+        tex.Apply();
+        halftoneSprite = Sprite.Create(tex, new Rect(0, 0, S, S), new Vector2(0.5f, 0.5f), 100f, 0, SpriteMeshType.FullRect);
+        return halftoneSprite;
+    }
+
+    private static float DotAlpha(float x, float y, float cx, float cy)
+    {
+        float d = new Vector2(x - cx, y - cy).magnitude;
+        return Mathf.Clamp01(2.6f - d + 0.5f);
     }
 
     /// ใช้สไปรต์พื้นหลังเดียวกับปุ่มเดิมในฉาก ให้หน้าตาเข้าชุดกัน
